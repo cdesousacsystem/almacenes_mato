@@ -1,0 +1,105 @@
+@charset "iso-8859-1";
+/* CSS Document */
+body
+{
+	margin:0;
+	background:#ccc;
+	font: bold 11pt Tahoma, Geneva, sans-serif serif;
+}
+/***************************
+
+  propiedades licencia
+
+***************************/
+.licencia
+{
+	position:absolute;
+	top:50pt;
+	left:30%;
+
+}
+.licencia img
+{
+	border:2pt solid #000;
+	clear:none;
+}
+.licenciaTexto
+{
+	font:Tahoma, Geneva, sans-serif 40px bold;
+	padding:0.2em;
+	background-color:#000;
+	width 100%;
+	color:#FFF;
+	position:relative;
+	top:0pt;
+	left:0pt;
+	clear:none;
+}
+
+/****************************
+propiedades login
+
+*****************************/
+.login 
+{
+	position:absolute;
+	width:374pt;
+	top:190pt;
+	left:29%;
+}
+
+.toplogin
+{
+	position:relative;
+	height:32px;
+	background:url(../images/login_top.png) no-repeat center;
+}
+
+.medlogin
+{
+	position:relative;
+	width:auto;
+	background:url(../images/login_med.png) repeat-y center;
+}
+
+.butlogin
+{
+	position:relative;
+	height:32px;
+	background:url(../images/login_bottom.png) no-repeat center;
+}
+
+
+/* logo gip y textos*/
+.logoGip
+{
+	position:absolute;
+	top:400pt;
+	width:280pt;
+	left:34%;
+
+}
+.logoGipImg
+{
+	position:relative;
+	width:98px;
+	float:left;
+}
+.logoGipTextoNombre
+{
+
+	position:relative;
+	margin-left:98px;	
+	top:15pt;
+	text-align:center;
+	font: bold 12pt/14pt Tahoma, Geneva, sans-serif serif;
+}
+.logoGipTexto
+{
+
+	position:relative;
+	margin-left:98px;
+	top:25pt;
+	text-align:center;
+	font: 8pt Tahoma, Geneva, sans-serif serif;
+}

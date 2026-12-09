@@ -1,0 +1,11 @@
+1;TIP;Pago interbancario;2;0;;
+2;VIR;Transferencia;2;1;;
+3;PRE;Domiciliacion;2;1;;
+4;LIQ;Efectivo;2;1;;
+6;CB;Tarjeta;2;1;;
+7;CHQ;Chèque;2;1;;
+50;VAD;Pago online;2;0;;
+51;TRA;Tratado;2;0;;
+52;LCR;LCR;2;0;;
+53;FAC;Factor;2;0;;
+54;CON;Confirming;2;1;;

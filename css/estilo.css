@@ -1,0 +1,143 @@
+@charset "ISO-8859-1";
+/* CSS Document */
+
+.cuadradito {
+	background-color: #f00;
+	width: 200px;
+	height: 200px;
+	float: left;
+	margin: 10pt;
+}
+
+.twoColElsLt #principal {
+	/*width: 46em;   46 este ancho creará un contenedor que cabrá en una ventana de navegador 800px si el texto se deja con los tamaños de fuente predeterminados del navegador */
+
+	height: 100%;
+	background: #ffffff;
+	margin: 0; /* los márgenes automáticos (conjuntamente con un ancho) centran la página */
+
+	text-align: left; /* esto anula text-align: center en el elemento body. */
+}
+
+.twoColElsLt #menu {
+	float: left;
+	display: block;
+	width: 9em; /* dado que este elemento es flotante, debe asignarse un ancho */
+	background: #ebebeb; /* el color de fondo se mostrará a lo largo de todo el contenido de la columna, pero no más allá */
+	padding: 15px 0; /* el relleno superior e inferior crea un espacio visual dentro de este div */
+	height: 34em;
+}
+#arriba {
+	margin: 0 0 5pt 0;
+	background-color: #999;
+	border-bottom: solid;
+}
+#arriba img {
+	margin: 3pt;
+}
+#abajo {
+	position: absolute;
+	z-index: 9;
+	width: 550pt;
+	top: 50%;
+	left: 50%;
+	margin: -200px auto auto -340px;
+	background-color: #fff;
+	border: dashed 1pt;
+	display: none;
+}
+.twoColElsLt #menu h3,
+.twoColElsLt #menu p {
+	margin-left: 10px; /* deben asignarse los márgenes izquierdo y derecho de cada elemento que vaya a colocarse en las columnas laterales */
+	margin-right: 10px;
+}
+
+.twoColElsLt #principal {
+	margin: 0 1.5em 0 9em; /* el margen derecho puede asignarse en ems o píxeles. Éste crea el espacio a lo largo de la parte derecha de la página. */
+	left: 30%;
+}
+
+.fltrt {
+	/* esta clase puede utilizarse para que un elemento flote en la parte derecha de la página. El elemento flotante debe preceder al elemento junto al que debe aparecer en la página. */
+	float: right;
+	margin-left: 8px;
+}
+.fltlft {
+	/* esta clase puede utilizarse para que un elemento flote en la parte izquierda de la página. */
+	float: left;
+	margin-right: 8px;
+}
+.clearfloat {
+	/* esta clase debe colocarse en un elemento div o break y debe ser el último elemento antes del cierre de un contenedor que incluya completamente a un elemento flotante */
+	clear: both;
+	height: 0;
+	font-size: 1px;
+	line-height: 0px;
+}
+
+#logo {
+	height: 60pt;
+	weight: 50pt;
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	background-image: url(../img/logo.png);
+}
+#logo_grande {
+	height: 100pt;
+	weight: 50pt;
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	background-image: url(../img/logo_grande.png);
+}
+.pie {
+	font-family: Verdana, Geneva, sans-serif;
+	font-size: 5pt;
+	font-style: normal;
+	text-align: center;
+	text-decoration: none;
+	height: 100%;
+	color: #999;
+	font-weight: bold;
+	height: auto;
+	width: auto;
+}
+
+.container,
+.contenedor {
+	background: EBEBEB;
+	background: red;
+}
+.contenedor {
+	position: relative;
+}
+.tabla {
+	border-collapse: collapse;
+}
+.tabla table {
+	width: auto;
+	border: solid #000 1pt;
+	clear: right;
+	font: 12pt/12pt;
+	border-collapse: collapse;
+}
+.tabla td {
+	padding: 4pt;
+}
+.tabla tbody tr:hover,
+.tabla tbody tr.intermedia:hover {
+	background-color: #317082;
+	color: #fff;
+}
+.tabla tbody tr.intermedia {
+	background-color: #dfdfdf;
+	color: #000;
+}
+.tabla thead th {
+	padding: 9pt;
+}
+.tabla thead {
+	font: 12pt/12pt;
+	background-color: #7f7f7f;
+	text-transform: uppercase;
+	color: #fff;
+}

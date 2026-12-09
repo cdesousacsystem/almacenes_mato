@@ -1,0 +1,68 @@
+@charset "iso-8859-1";
+/* CSS Document */
+
+.tabla table {
+	border-collapse: collapse;
+	border: 0;
+	font: 9pt/9pt Georgia, "Times New Roman", Times, serif;
+}
+.tabla td {
+	padding: 4pt;
+}
+.tabla tbody tr:hover,
+.tabla tbody tr.intermedia:hover {
+	background-color: #317082;
+	color: #fff;
+}
+.tabla tbody tr.intermedia {
+	background-color: #dfdfdf;
+}
+.tabla thead th {
+	padding: 9pt;
+}
+.tabla thead {
+	font: 9pt/9pt Georgia, "Times New Roman", Times, serif;
+	background-color: #7f7f7f; /*:#E2EBED;*/
+	text-transform: uppercase;
+	color: #fff;
+}
+
+.rojo {
+	background-color: #ffe5e5;
+}
+.linea {
+	width: 404pt;
+	height: 15pt;
+}
+.linea .buscar_ini,
+.linea .buscar_med,
+.linea .buscar_fin {
+	width: 20pt;
+	height: 22pt;
+	margin: 0;
+	padding: 0;
+}
+.linea .buscar_ini {
+	width: 24pt;
+	background: #fff url(../img/buscar_ini.png) no-repeat;
+	float: left;
+}
+
+.linea .buscar_med {
+	background: #fff url(../img/buscar_med.png) repeat-x;
+	float: left;
+	width: 100pt;
+}
+
+.linea .buscar_med input {
+	border: none;
+	width: 100pt;
+	margin: 3pt 0;
+	height: 15pt;
+	padding: 0;
+	background: trasnparent;
+}
+.linea .buscar_fin {
+	background: #fff url(../img/buscar_fin.png) no-repeat;
+	float: left;
+}
