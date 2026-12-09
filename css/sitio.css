@@ -1,0 +1,1494 @@
+#nover {
+    visibility: hidden;
+    display: none;
+}
+
+#lista1 {
+    height: 300px;
+    overflow: scroll;
+}
+
+#lista2 {
+    height: 300px;
+    overflow: scroll;
+}
+
+#central {
+    position: RELATIVE;
+    top: 30px;
+    left: 0%;
+    width: 100%;
+    height: 800px;
+    border: 0pt solid #000000;
+    overflow: auto;
+}
+
+#rodape {
+    position: fixed;
+    width: 100%;
+    bottom: -2px;
+    left: 0px;
+    z-index: 15000;
+}
+
+#divbusqueda {
+    position: absolute;
+    top: 20%;
+    left: 35%;
+    width: auto;
+    height: auto;
+    z-index: 5000;
+    border: 0pt solid #fefefe;
+}
+
+.fondoazul {
+    background-color: #eff5fb;
+}
+
+.fondogriz {
+    background-color: #cecece;
+}
+
+table.tablabotones {
+    width: 510px;
+    height: 485px;
+    background-color: #e6e6e6;
+}
+
+table.tabimpre {
+    background-image: url("../img/modelodanielp.png");
+    background-repeat: no-repeat;
+}
+
+table.tablamain {
+    background: #cecece;
+    font-family: arial;
+    font-size: 8pt;
+    border-top: 1px solid #f2f2f2;
+    border-left: 2px solid #f2f2f2;
+    border-right: 2px solid #999999;
+    border-bottom: 1px solid #999999;
+}
+
+table.tablamain2 {
+    background: #ffffff;
+    font-family: arial;
+    font-size: 8pt;
+    border-top: 1px solid #f2f2f2;
+    border-left: 2px solid #f2f2f2;
+    border-right: 2px solid #999999;
+    border-bottom: 1px solid #999999;
+}
+
+table.menu {
+    color: white;
+    font-family: arial;
+    font-size: 8pt;
+    font-weight: bold;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+table.taviso {
+    color: black;
+    font-family: arial;
+    font-size: 6pt;
+    font-weight: bold;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+tr.filatitulo {
+    font-family: arial;
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+a {
+    color: black;
+}
+
+a.lista {
+    color: green;
+}
+
+td.menu {
+    color: white;
+    font-family: arial;
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: center;
+    background-src: images / btn4 . jpg;
+    padding: 4pt;
+}
+
+table.table01 {
+    background: #cecece;
+    color: #000000;
+    font-family: arial;
+    font-size: 9pt;
+    font-weight: bold;
+    border-collapse: collapse;
+}
+
+table.table08 {
+    background: #cecece;
+    color: #000000;
+    font-family: arial;
+    font-size: 7pt;
+    font-weight: bold;
+    border-collapse: collapse;
+}
+
+td.td01 {
+    padding: 1pt;
+}
+
+table.tabledet {
+    color: black;
+    font-family: arial;
+    font-size: 10px;
+    font-weight: bold;
+    background-color: #cecece;
+    border-collapse: collapse;
+}
+
+table.tableprint {
+    color: black;
+    font-family: arial;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #ffffff;
+    border-collapse: collapse;
+    border-bottom: 1px solid #000000;
+}
+
+table.tablediv {
+    color: black;
+    font-family: arial;
+    font-size: 10px;
+    font-weight: bold;
+    background-color: #cecece;
+    border-collapse: collapse;
+}
+
+table.tablemante {
+    color: black;
+    font-family: arial;
+    font-size: 8px;
+    font-weight: bold;
+    background-color: #cecece;
+    border-collapse: collapse;
+}
+
+table.impre0 {
+    color: black;
+    font-family: arial;
+    font-size: 8pt;
+
+    background-color: #ffffff;
+    border-collapse: collapse;
+}
+
+table.impre2 {
+    color: black;
+    font-family: arial;
+    font-size: 8pt;
+    font-weight: bold;
+    background-color: #ffffff;
+    border-collapse: collapse;
+}
+
+table.impre3 {
+    color: black;
+    font-family: arial;
+    font-size: 7pt;
+    font-weight: bold;
+    bacground-color: #ffffff;
+    border-collapse: collapse;
+}
+
+input {
+    font-family: arial;
+    font-size: 9pt;
+    background-color: #1a507b;
+    color: #fff;
+}
+
+label {
+    font-family: arial;
+    font-size: 8pt;
+    color: #000000;
+}
+
+label.lk {
+    cursor: pointer;
+    cursor: hand;
+}
+
+label.lk:hover {
+    background-color: #ff0;
+    cursor: pointer;
+    cursor: hand;
+}
+
+label.titulo {
+    font-family: arial;
+    font-weight: bold;
+    font-size: 8pt;
+    color: #000000;
+}
+
+select {
+    font-family: arial;
+    font-size: 8pt;
+    color: #ffffff;
+    background-color: #1a507b;
+}
+
+textarea {
+    font-family: arial;
+    font-size: 8pt;
+    background-color: #1a507b;
+    color: #fff;
+}
+
+img.lk {
+    cursor: pointer;
+    cursor: hand;
+}
+
+button {
+    color: #000000;
+    width: 64px;
+    height: 64px;
+    cursor: pointer;
+    cursor: hand;
+    font-size: 8px;
+}
+
+a.info {
+    position: relative; /*this is the key*/
+    z-index: 24;
+    background-color: #ccc;
+    color: #000;
+    text-decoration: none;
+}
+
+a.info:hover {
+    z-index: 25;
+    background-color: #ff0;
+    cursor: pointer;
+    cursor: hand;
+}
+
+a.info span {
+    display: none;
+}
+
+a.info:hover span {
+    /*the span will display just on :hover state*/
+    display: block;
+    position: absolute;
+    top: 0em;
+    left: 5em;
+    width: auto;
+    border: 1px solid #0cf;
+    background-color: #cff;
+    color: #000;
+    text-align: left;
+}
+
+.dragclass {
+    position: relative;
+    cursor: hand;
+}
+
+/*estilos botones formularios*/
+.botones2 {
+    width: 70px;
+    height: 65px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+}
+
+/***************pestanas*/
+/* tama�o y forma del panel principal */
+div#panel {
+    position: relative;
+    width: 600px;
+    height: 300px;
+}
+
+/* configuracion de las pesta�as */
+ul#tabs {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    margin: 0;
+    padding: 0;
+    width: 700px;
+    height: 24px;
+    z-index: 20;
+}
+
+ul#tabs li {
+    float: left;
+    height: 23px;
+    padding-left: 8px;
+    list-style: none;
+    margin-right: 1px;
+    background: url(../img/tabs.png) left -48px;
+}
+
+ul#tabs li.actual {
+    height: 24px;
+    background: url(../img/tabs.png) left -72px;
+}
+
+ul#tabs li a {
+    display: block;
+    /* hack para ie6 */
+
+    .display: inline-block
+;
+    /* fin del hack */
+    height: 23px;
+    line-height: 23px;
+    padding-right: 8px;
+    outline: 0px none;
+    font-family: arial;
+    font-size: 10px;
+    text-decoration: none;
+    color: #000;
+    background: url(../img/tabs.png) right 0px;
+}
+
+ul#tabs li.actual a {
+    height: 24px;
+    line-height: 24px;
+    background: url(../img/tabs.png) right -24px;
+    cursor: default;
+}
+
+/* Configuraci�n de los paneles */
+div#panel #paneles {
+    position: absolute;
+    left: 0px;
+    top: 23px;
+    width: auto;
+/ / 638 px;
+    height: 405px;
+    border: 1px solid #91a7b4;
+    background: #cecece;
+    overflow: hidden;
+    z-index: 10px;
+}
+
+div#panel #paneles div {
+    margin: 10px;
+    width: auto;
+/ / 618 px;
+    height: 405px;
+    font-family: arial;
+    font-size: 12px;
+    text-decoration: none;
+    color: #000;
+    overflow: auto;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f7f6;
+}
+
+/* ============================================
+   REPORT CONTAINER
+   ============================================ */
+.report-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.report-title {
+    text-align: center;
+    font-size: 1.8em;
+    color: #333;
+    margin: 0 0 30px 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    font-weight: bold;
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.report-header h1 {
+    font-size: 1.8em;
+    color: #333;
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.page-info {
+    text-align: right;
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.filter-info {
+    background-color: #f9f9f9;
+    border: 1px solid #e9e9e9;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.6;
+}
+
+.filter-info p {
+    margin: 5px 0;
+}
+
+/* ============================================
+   DATA TABLES
+   ============================================ */
+.data-table,
+.summary-table,
+.data-table_2 {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 0.9em;
+}
+
+.data-table th,
+.summary-table th,
+.data-table_2 th {
+    background-color: #eef2f7;
+    color: #4a5568;
+    padding: 12px 15px;
+    text-align: left;
+    border: 1px solid #dcdcdc;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+}
+
+.data-table td,
+.summary-table td,
+.data-table_2 td {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    color: #333;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f0f8ff;
+}
+
+/* Column alignments for data-table */
+.data-table th:nth-child(4),
+.data-table td:nth-child(4) {
+    text-align: center;
+}
+
+.data-table th:nth-child(5),
+.data-table td:nth-child(5),
+.data-table th:nth-child(6),
+.data-table td:nth-child(6),
+.data-table th:nth-child(7),
+.data-table td:nth-child(7) {
+    text-align: right;
+}
+
+.summary-table th {
+    text-align: center;
+}
+
+.summary-table td {
+    text-align: right;
+    font-weight: bold;
+    font-size: 1.1em;
+    background-color: #eef2f7;
+}
+
+/* ============================================
+   REPORT PAGE
+   ============================================ */
+.report-page {
+    width: 100%;
+    max-width: 1500px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 30px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.report-page:last-child {
+    margin-bottom: 0;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 1.8em;
+    color: #333;
+    margin: 0 0 25px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    font-weight: bold;
+}
+
+/* ============================================
+   ARTICLE TRACE TABLE
+   ============================================ */
+.article-trace-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.article-trace-table th,
+.article-trace-table td {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    color: #333;
+    text-align: left;
+}
+
+.article-title-row td {
+    background-color: #eef2f7;
+    color: #4a5568;
+    font-weight: 600;
+    font-size: 1em;
+    padding: 12px 15px;
+    border-bottom: 2px solid #dcdcdc;
+    margin-top: 15px;
+}
+
+.sub-header-row th,
+.sub-header-row td {
+    background-color: #f5f8fc;
+    color: #5a677a;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    padding: 8px 15px;
+}
+
+.data-row:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+.data-row:hover {
+    background-color: #f0f8ff;
+}
+
+.data-row td:nth-child(5) {
+    text-align: right;
+}
+
+.summary-row td {
+    text-align: right;
+    font-weight: bold;
+    font-size: 1.1em;
+    background-color: #eef2f7;
+    padding: 15px;
+    border-top: 2px solid #dcdcdc;
+}
+
+/* ============================================
+   INVENTORY TABLE
+   ============================================ */
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.inventory-table th,
+.inventory-table td {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    color: #333;
+    text-align: left;
+}
+
+.item-header-row th {
+    background-color: #eef2f7;
+    color: #4a5568;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    vertical-align: bottom;
+    padding-bottom: 5px;
+}
+
+.family-header td {
+    background-color: #f5f8fc;
+    color: #4a5568;
+    font-weight: bold;
+    font-size: 1em;
+    padding: 12px 15px;
+    border-bottom: 2px solid #dcdcdc;
+    margin-top: 15px;
+}
+
+.item-data-row:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+.item-data-row:hover {
+    background-color: #f0f8ff;
+}
+
+.item-data-row td:nth-child(3),
+.item-data-row td:nth-child(4),
+.item-data-row td:nth-child(5) {
+    text-align: right;
+}
+
+.family-total-row td {
+    text-align: right;
+    font-weight: bold;
+    font-size: 1em;
+    background-color: #eef2f7;
+    padding: 12px 15px;
+    border-top: 2px solid #dcdcdc;
+}
+
+/* ============================================
+   CASH CONTROL TABLE
+   ============================================ */
+.cash-control-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.cash-control-table th,
+.cash-control-table td {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    color: #333;
+}
+
+.cash-control-table th {
+    background-color: #eef2f7;
+    color: #4a5568;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    text-align: center;
+}
+
+.cash-control-table td:nth-child(1) {
+    text-align: center;
+    font-weight: 500;
+}
+
+.cash-control-table td:nth-child(2) {
+    text-align: left;
+}
+
+.cash-control-table td:nth-child(3) {
+    text-align: right;
+    font-weight: 500;
+}
+
+.cash-control-table td:nth-child(4) {
+    text-align: center;
+    font-size: 0.85em;
+}
+
+.cash-control-table td:nth-child(5),
+.cash-control-table td:nth-child(6) {
+    text-align: right;
+    font-weight: 500;
+}
+
+.sin-asignar {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.summary-row {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+.summary-row td {
+    padding: 12px 15px;
+    border-top: 2px solid #dcdcdc;
+}
+
+.summary-row.total-general {
+    background-color: #e9ecef;
+    font-size: 1.1em;
+}
+
+.summary-row.caja-efectivo {
+    background-color: #fff3cd;
+    font-style: italic;
+}
+
+.summary-row.caja-efectivo td {
+    text-decoration: underline;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    /* Reset page settings */
+    @page {
+        size: A4 landscape;
+        margin: 10mm 15mm;
+    }
+
+    /* Reset body for print */
+    body {
+        background-color: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 9pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* Remove shadows, borders and adjust containers */
+    .report-container,
+    .report-page {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Title adjustments */
+    .report-title,
+    .main-title,
+    .report-header h1 {
+        font-size: 14pt !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 5px !important;
+        border-bottom: 1px solid #333 !important;
+    }
+
+    /* Filter info adjustments */
+    .filter-info {
+        background-color: #f5f5f5 !important;
+        border: 1px solid #ccc !important;
+        border-radius: 0 !important;
+        padding: 8px 12px !important;
+        margin-bottom: 15px !important;
+        font-size: 8pt !important;
+    }
+
+    .page-info {
+        font-size: 8pt !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* Table base styles for print */
+    .data-table,
+    .summary-table,
+    .data-table_2,
+    .article-trace-table,
+    .inventory-table,
+    .cash-control-table {
+        width: 100% !important;
+        font-size: 8pt !important;
+        border-collapse: collapse !important;
+        page-break-inside: auto !important;
+    }
+
+    /* Table headers */
+    .data-table th,
+    .summary-table th,
+    .data-table_2 th,
+    .article-trace-table th,
+    .inventory-table th,
+    .cash-control-table th,
+    .item-header-row th,
+    .sub-header-row th,
+    .sub-header-row td {
+        background-color: #e0e0e0 !important;
+        color: #000 !important;
+        padding: 6px 8px !important;
+        border: 1px solid #999 !important;
+        font-size: 8pt !important;
+    }
+
+    /* Table cells */
+    .data-table td,
+    .summary-table td,
+    .data-table_2 td,
+    .article-trace-table td,
+    .inventory-table td,
+    .cash-control-table td {
+        padding: 5px 8px !important;
+        border: 1px solid #999 !important;
+        color: #000 !important;
+    }
+
+    /* Ensure header rows repeat on each page */
+    thead {
+        display: table-header-group !important;
+    }
+
+    /* Ensure footer rows stay at the end */
+    tfoot {
+        display: table-footer-group !important;
+    }
+
+    /* Table body settings */
+    tbody {
+        display: table-row-group !important;
+    }
+
+    /* Prevent rows from breaking across pages */
+    tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    /* Keep article/family headers with their content */
+    .article-title-row,
+    .family-header,
+    .item-header-row {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    .article-title-row td,
+    .family-header td {
+        background-color: #d0d0d0 !important;
+        border: 1px solid #999 !important;
+        padding: 8px !important;
+    }
+
+    /* Summary rows */
+    .summary-row td,
+    .summary-table td,
+    .family-total-row td {
+        background-color: #e8e8e8 !important;
+        font-weight: bold !important;
+        border: 1px solid #999 !important;
+    }
+
+    .summary-row.total-general td {
+        background-color: #d0d0d0 !important;
+    }
+
+    .summary-row.caja-efectivo td {
+        background-color: #f5e6b8 !important;
+    }
+
+    /* Alternating row colors for print */
+    .data-table tbody tr:nth-child(even),
+    .data-row:nth-child(even),
+    .item-data-row:nth-child(even) {
+        background-color: #f5f5f5 !important;
+    }
+
+    .data-table tbody tr:nth-child(odd),
+    .data-row:nth-child(odd),
+    .item-data-row:nth-child(odd) {
+        background-color: #ffffff !important;
+    }
+
+    /* Remove hover effects */
+    .data-table tbody tr:hover,
+    .data-row:hover,
+    .item-data-row:hover {
+        background-color: inherit !important;
+    }
+
+    /* Sin asignar styling */
+    .sin-asignar {
+        color: #c00 !important;
+        font-weight: bold !important;
+    }
+
+    /* Prevent orphan headers */
+    h1, h2, h3, h4, h5, h6,
+    .report-title,
+    .main-title {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    /* Keep filter info with following content */
+    .filter-info {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    /* Allow page breaks between report sections */
+    .report-container + .report-container,
+    .report-page + .report-page {
+        page-break-before: always !important;
+        break-before: always !important;
+    }
+
+    /* Hide non-printable elements if any */
+    .no-print,
+    button,
+    .btn,
+    input[type="button"],
+    input[type="submit"] {
+        display: none !important;
+    }
+
+    /* Ensure links are visible */
+    a {
+        color: #000 !important;
+        text-decoration: underline !important;
+    }
+
+    /* Fix table layout for consistent column widths */
+    table {
+        table-layout: fixed !important;
+    }
+
+    /* Ensure images print correctly */
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid !important;
+    }
+}
+
+/* ============================================
+   PRINT STYLES - PORTRAIT OPTION
+   ============================================ */
+@media print and (orientation: portrait) {
+    @page {
+        size: A4 portrait;
+        margin: 15mm 10mm;
+    }
+
+    .data-table,
+    .summary-table,
+    .data-table_2,
+    .article-trace-table,
+    .inventory-table,
+    .cash-control-table {
+        font-size: 7pt !important;
+    }
+
+    .data-table th,
+    .summary-table th,
+    .data-table_2 th,
+    .article-trace-table th,
+    .inventory-table th,
+    .cash-control-table th {
+        font-size: 7pt !important;
+        padding: 4px 6px !important;
+    }
+
+    .data-table td,
+    .summary-table td,
+    .data-table_2 td,
+    .article-trace-table td,
+    .inventory-table td,
+    .cash-control-table td {
+        padding: 3px 6px !important;
+    }
+}
+
+.container-detalles {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.header-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.header-title {
+    font-size: 1.8em;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.header-subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.filter-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.filter-options {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.filter-option:hover {
+    background-color: #e9ecef;
+}
+
+.filter-option input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.filter-option label {
+    cursor: pointer;
+    font-weight: 500;
+    color: #495057;
+}
+
+.table-container {
+    padding: 25px;
+    overflow-x: auto;
+}
+
+.cobros-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.cobros-table th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    padding: 15px 12px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.cobros-table td {
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+.cobros-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.cobros-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.cobros-table tbody tr:hover {
+    background-color: #e3f2fd;
+}
+
+/* Column specific styling */
+.factura-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.factura-link:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.fecha-cell {
+    text-align: center;
+    font-weight: 500;
+}
+
+.cliente-cell {
+    text-align: left;
+    font-weight: 500;
+    color: #495057;
+}
+
+.telefono-cell {
+    text-align: left;
+    color: #6c757d;
+}
+
+.cobro-cell {
+    text-align: center;
+    font-weight: 500;
+}
+
+.importe-cell {
+    text-align: right;
+    font-weight: 600;
+    color: #28a745;
+}
+
+.a-cobrar-badge {
+    background-color: #ffd60a;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.retraso-badge {
+    background-color: #dc3545;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.checkbox-cell {
+    text-align: center;
+}
+
+.checkbox-cell input[type="checkbox"] {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.observaciones-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9em;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.observaciones-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.date-input {
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.action-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    text-align: right;
+    border-top: 1px solid #e9ecef;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 130px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.print-section {
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.print-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.print-btn:hover {
+    background-color: #e9ecef;
+}
+
+.print-icon {
+    width: 32px;
+    height: 32px;
+    opacity: 0.7;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .report-container {
+        padding: 20px;
+    }
+
+    .report-header h1 {
+        font-size: 1.5em;
+    }
+
+    .data-table, .summary-table {
+        font-size: 0.85em;
+    }
+
+    .data-table th, .data-table td, .summary-table th, .summary-table td {
+        padding: 8px 10px;
+    }
+
+    .report-page {
+        padding: 20px;
+    }
+
+    .main-title {
+        font-size: 1.5em;
+    }
+
+    .article-trace-table {
+        font-size: 0.85em;
+    }
+
+    .article-trace-table th,
+    .article-trace-table td {
+        padding: 8px 10px;
+    }
+
+    .inventory-table {
+        font-size: 0.85em;
+    }
+
+    .inventory-table th,
+    .inventory-table td {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-container {
+        border-radius: 0; /* Full width on small screens */
+        box-shadow: none;
+    }
+
+    .data-table thead {
+        display: none; /* Hide table headers on small screens */
+    }
+
+    .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .data-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .data-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .data-table td:last-child {
+        border-bottom: none;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .summary-table th, .summary-table td {
+        text-align: center;
+    }
+
+    .report-page {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .article-trace-table thead {
+        display: none; /* Hide sub-table headers on small screens */
+    }
+
+    .article-trace-table,
+    .article-trace-table tbody,
+    .article-trace-table tr,
+    .article-trace-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .article-trace-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .article-trace-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .article-trace-table td:last-child {
+        border-bottom: none;
+    }
+
+    .article-trace-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .article-title-row td {
+        text-align: left;
+        padding-left: 15px;
+    }
+
+    .summary-row td {
+        text-align: center;
+    }
+
+    .inventory-table thead {
+        display: none; /* Hide item headers on small screens */
+    }
+
+    .inventory-table,
+    .inventory-table tbody,
+    .inventory-table tr,
+    .inventory-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .inventory-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .inventory-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .inventory-table td:last-child {
+        border-bottom: none;
+    }
+
+    .inventory-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .family-header td, .family-total-row td {
+        text-align: left;
+        padding-left: 15px;
+    }
+
+    .family-total-row td {
+        text-align: right; /* Keep total aligned right */
+    }
+}

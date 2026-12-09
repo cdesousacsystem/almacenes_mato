@@ -1,0 +1,72 @@
+table.licencia {
+	color: white;
+	font-family: arial;
+	font-weight: bold;
+	border-collapse: collapse;
+	border: 1px solid #000000;
+	margin-left: auto;
+	margin-right: auto;
+}
+table.log {
+	color: white;
+	font-family: arial;
+	font-weight: bold;
+	border-collapse: collapse;
+	border: 0px solid #000000;
+	margin-left: auto;
+	margin-right: auto;
+}
+table.log2 {
+	color: white;
+	font-family: arial;
+	font-weight: bold;
+	border-collapse: collapse;
+	font-size: 10px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+tr.licenciaTexto {
+	font-family: arial;
+	font-size: 16px;
+	font-weight: bold;
+	background-color: #000000;
+	height: 5px;
+}
+
+input {
+	font-family: arial;
+	font-size: 8pt;
+	background-color: #1a507b;
+	color: #fff;
+}
+label {
+	font-family: arial;
+	font-size: 8pt;
+	color: #ffffff;
+}
+
+select {
+	font-family: arial;
+	font-size: 8pt;
+	color: #ffffff;
+	background-color: #1a507b;
+}
+textarea {
+	font-family: arial;
+	font-size: 8pt;
+	background-color: #1a507b;
+	color: #fff;
+}
+img.lk {
+	cursor: pointer;
+	cursor: hand;
+}
+button {
+	color: #000000;
+	width: 64px;
+	height: 64px;
+	cursor: pointer;
+	cursor: hand;
+	font-size: 8px;
+}
