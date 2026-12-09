@@ -51,12 +51,6 @@ $margen1 = $_REQUEST["margen1"];
 $pvp1 = $_REQUEST["pvp1"];
 $margen2 = $_REQUEST["margen2"];
 $pvp2 = $_REQUEST["pvp2"];
-$margen3 = $_REQUEST["margen3"];
-$pvp3 = $_REQUEST["pvp3"];
-$margen4 = $_REQUEST["margen4"];
-$pvp4 = $_REQUEST["pvp4"];
-$margen5 = $_REQUEST["margen5"];
-$pvp5 = $_REQUEST["pvp5"];
 $obs = $_REQUEST["obs"];
 $metros = $_REQUEST["metros"];
 $tipoMedida = $_REQUEST["tipo_medida"];
@@ -93,14 +87,8 @@ $sqlInsertar = "insert into articulos
                           precio_compra2,
                           pvp1,
                           pvp2,
-                          pvp3,
-                          pvp4,
-                          pvp5,
                           porcent1,
                           porcent2,
-                          porcent3,
-                          porcent4,
-                          porcent5,
                           cod_barra,
                           obs,
                           activo,
@@ -134,14 +122,8 @@ $sqlInsertar = "insert into articulos
                           '$coste2',
                           '$pvp1',
                           '$pvp2',
-                          '$pvp3',
-                          '$pvp4',
-                          '$pvp5',
                           '$margen1',
                           '$margen2',
-                          '$margen3',
-                          '$margen4',
-                          '$margen5',
                           '$codBarra',
                           '$obs',
                           'si',

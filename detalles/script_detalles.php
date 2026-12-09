@@ -40,9 +40,6 @@
 
                     // si precio de los pvp del 2 al 10 es 0 o null o undefined poner tarifa 1
                     articulo.pvp2 = parseFloat(articulo.pvp2).toFixed(2);
-                    articulo.pvp3 = parseFloat(articulo.pvp3).toFixed(2);
-                    articulo.pvp4 = parseFloat(articulo.pvp4).toFixed(2);
-                    articulo.pvp5 = parseFloat(articulo.pvp5).toFixed(2);
 
                     if (articulo['pvp' + tarifa] < 0.0000001 || articulo.pvp2 == null) {
                         tarifa = 1;
@@ -54,15 +51,6 @@
                             break;
                         case '2':
                             document.getElementById('precio_articulo' + editar).value = articulo.pvp2 || '';
-                            break;
-                        case '3':
-                            document.getElementById('precio_articulo' + editar).value = articulo.pvp3 || '';
-                            break;
-                        case '4':
-                            document.getElementById('precio_articulo' + editar).value = articulo.pvp4 || '';
-                            break;
-                        case '5':
-                            document.getElementById('precio_articulo' + editar).value = articulo.pvp5 || '';
                             break;
                         default:
                             document.getElementById('precio_articulo' + editar).value = articulo.pvp1 || '';

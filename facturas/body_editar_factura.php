@@ -184,12 +184,6 @@ if (empty($rowCobros)) {
                                 </option>
                                 <option value="2" <?php echo($row['tarifa_activa'] == '2' ? 'selected' : '') ?>>2
                                 </option>
-                                <option value="3" <?php echo($row['tarifa_activa'] == '3' ? 'selected' : '') ?>>3
-                                </option>
-                                <option value="4" <?php echo($row['tarifa_activa'] == '4' ? 'selected' : '') ?>>4
-                                </option>
-                                <option value="5" <?php echo($row['tarifa_activa'] == '5' ? 'selected' : '') ?>>5
-                                </option>
                             </select>
                         </div>
                         <div class="col-md-6 mb-2">
