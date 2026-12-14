@@ -82,7 +82,7 @@ $id_sub_almacen = $row_sub_almacen['id_sub_almacen'];
                     <label for="tarifa_activa" class="form-label">Tarifa:</label>
                     <select class="form-select" id="tarifa_activa" name="tarifa_activa">
                         <?php
-                        for ($i = 1; $i <=5; $i++) {
+                        for ($i = 1; $i <=3; $i++) {
                             echo "<option value='" . $i . "'>" . $i . "</option>";
                         }
                         ?>

@@ -115,7 +115,7 @@ $resultadoIva = $conexion->query($sqlIva);
                     <select class="form-select" id="tarifa" name="tarifa">
                         <option value="">SIN ASIGNAR</option>
                         <?php
-                        for ($i = 1; $i < 6; $i++) {
+                        for ($i = 1; $i <= 3; $i++) {
                             echo "<option value='" . $i . "'>" . $i . "</option>";
                         }
                         ?>

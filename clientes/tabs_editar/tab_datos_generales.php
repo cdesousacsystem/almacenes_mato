@@ -81,7 +81,7 @@
             <option value="">SIN ASIGNAR</option>
             <?php
             $selected = "";
-            for ($i = 1; $i < 6; $i++) {
+            for ($i = 1; $i <= 3; $i++) {
                 if ($row['tarifa'] == $i) {
                     $selected = "selected";
                 } else {

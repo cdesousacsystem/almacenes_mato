@@ -26,7 +26,7 @@ if ($pedido == 'si') {
             WHERE id_articulo = '$id'";
 } else {
     // Si 'pedido' no es igual a 'si', dejamos la consulta original
-    $sql = "SELECT descripcion1, pvp1,pvp2, id_articulo, precio_compra, vunidad, vcaja, vpalet
+    $sql = "SELECT descripcion1, pvp1,pvp2,pvp3, id_articulo, precio_compra, vunidad, vcaja, vpalet
             FROM articulos 
             WHERE id_articulo = '$id'";
 }

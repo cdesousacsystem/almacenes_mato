@@ -86,7 +86,7 @@
                     <label class="input-group-text" for="inputGroupSelect02"><i class="fa-solid fa-percent"></i></label>
                 </div>
             </div>
-            <?php for ($i = 1; $i <= 2; $i++){
+            <?php for ($i = 1; $i <= 3; $i++){
                 ?>
                 <div class="col-md-6 mb-3">
                     <label for="margen<?php echo $i; ?>" class="form-label">% Margen <?php echo $i; ?> <?php if ($i == 1) {?><span class="required">* </span><?php }?>:</label>

@@ -112,7 +112,7 @@
                     <label class="input-group-text" for="inputGroupSelect02">%</label>
                 </div>
             </div>
-            <?php for ($i = 1; $i <= 2; $i++) {
+            <?php for ($i = 1; $i <= 3; $i++) {
                 ?>
                 <div class="col-md-6 mb-3">
                     <label for="margen<?php echo $i; ?>_e" class="form-label">%

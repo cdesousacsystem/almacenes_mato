@@ -52,6 +52,9 @@
                         case '2':
                             document.getElementById('precio_articulo' + editar).value = articulo.pvp2 || '';
                             break;
+                        case '3':
+                            document.getElementById('precio_articulo' + editar).value = articulo.pvp3 || '';
+                            break;    
                         default:
                             document.getElementById('precio_articulo' + editar).value = articulo.pvp1 || '';
                             break;
