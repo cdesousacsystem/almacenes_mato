@@ -54,7 +54,9 @@ if (mysqli_num_rows($resultadoProveedores) != 0) {
         $nombreProveedor = $rowProveedor['nombre_fiscal'];
 
         $itemProveedor = [
-            "id" => $proveedor['id'],
+            // Debe ser el id del proveedor, no el id de la fila de articulos_proveedores:
+            // editar_articulo.php lo guarda como codigo_proveedor.
+            "id" => $proveedor['codigo_proveedor'],
             "nombre" => $nombreProveedor,
             "coste" => $proveedor['coste'],
             "defecto" => $proveedor['defecto'],

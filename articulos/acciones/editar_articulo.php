@@ -96,7 +96,9 @@ $sqlUpdate = "UPDATE articulos SET
 
 $resultEditar = mysqli_query($conexion, $sqlUpdate);
 
-if (sizeof($proveedores) > 0) {
+// Si llega la lista de proveedores (aunque esté vacía) se sincroniza con la base de datos;
+// así también se puede quitar el último proveedor. Si no llega o no es válida, no se toca nada.
+if (is_array($proveedores)) {
     // Obtener todos los proveedores actuales de la base de datos para el artículo
     $sqlObtenerProveedores = "SELECT codigo_proveedor FROM articulos_proveedores WHERE id_articulo = '$idArticulo'";
     $resultObtenerProveedores = mysqli_query($conexion, $sqlObtenerProveedores);

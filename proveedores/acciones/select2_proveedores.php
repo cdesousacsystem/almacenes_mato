@@ -12,7 +12,7 @@ $searchTerm = isset($_GET['q']) ? $_GET['q'] : '';
 
 // Consulta para obtener los proveedores
 if ($searchTerm != '') {
-    $sql = "SELECT id, nombre_fiscal, numero_proveedor FROM proveedores WHERE borrado = 0 AND nombre_fiscal LIKE ? OR numero_proveedor LIKE ? ORDER BY nombre_fiscal";
+    $sql = "SELECT id, nombre_fiscal, numero_proveedor FROM proveedores WHERE borrado = 0 AND (nombre_fiscal LIKE ? OR numero_proveedor LIKE ?) ORDER BY nombre_fiscal";
     $stmt = $conexion->prepare($sql);
     $searchTerm = "%$searchTerm%";
     $stmt->bind_param("ss", $searchTerm, $searchTerm);
