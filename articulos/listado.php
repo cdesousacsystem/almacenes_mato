@@ -368,13 +368,53 @@
 
         $('#pvp1' + editar).val(coste * (1 + $('#margen1' + editar).val() / 100));
         $('#pvp2' + editar).val(coste * (1 + $('#margen2' + editar).val() / 100));
-        $('#pvp3' + editar).val(coste * (1 + $('#margen3' + editar).val() / 100));
+        actualizarPvp3DesdeMargen(nuevo);
         $('#pvp4' + editar).val(coste * (1 + $('#margen4' + editar).val() / 100));
         $('#pvp5' + editar).val(coste * (1 + $('#margen5' + editar).val() / 100));
     }
 
     function calcPorcent(coste, pvp) {
         return ((pvp / coste) - 1) * 100;
+    }
+
+    // El PVP 3 se ve y se escribe con IVA (#pvp3 / #pvp3_e), pero lo que se guarda
+    // es el precio sin IVA del campo oculto (#pvp3_sin_iva / #pvp3_sin_iva_e).
+    // El margen 3 se calcula siempre sobre el precio sin IVA.
+    function obtenerIvaArticulo(nuevo) {
+        var iva = nuevo ? $('#select-iva').val() : $('#iva_e').val();
+        return parseFloat(iva) || 0;
+    }
+
+    function actualizarPvp3DesdeMargen(nuevo) {
+        var editar = nuevo ? '' : '_e';
+        var coste = parseFloat($('#coste' + editar).val()) || 0;
+        var margen = parseFloat($('#margen3' + editar).val()) || 0;
+        var pvpSinIva = coste * (1 + margen / 100);
+
+        $('#pvp3_sin_iva' + editar).val(pvpSinIva.toFixed(4));
+        $('#pvp3' + editar).val((pvpSinIva * (1 + obtenerIvaArticulo(nuevo) / 100)).toFixed(2));
+    }
+
+    function actualizarPvp3DesdePvp(nuevo) {
+        var editar = nuevo ? '' : '_e';
+        var coste = parseFloat($('#coste' + editar).val()) || 0;
+        var pvpConIva = parseFloat($('#pvp3' + editar).val()) || 0;
+        var pvpSinIva = pvpConIva / (1 + obtenerIvaArticulo(nuevo) / 100);
+
+        $('#pvp3_sin_iva' + editar).val(pvpSinIva.toFixed(4));
+        if (coste > 0) {
+            $('#margen3' + editar).val(calcPorcent(coste, pvpSinIva).toFixed(2));
+        }
+    }
+
+    // Al cambiar el IVA se mantiene el precio sin IVA y se recalcula el que se muestra.
+    function actualizarPvp3PorIva(nuevo) {
+        var editar = nuevo ? '' : '_e';
+        var pvpSinIva = parseFloat($('#pvp3_sin_iva' + editar).val());
+
+        if (!isNaN(pvpSinIva)) {
+            $('#pvp3' + editar).val((pvpSinIva * (1 + obtenerIvaArticulo(nuevo) / 100)).toFixed(2));
+        }
     }
 
     function addProveedor(e, nuevo) {

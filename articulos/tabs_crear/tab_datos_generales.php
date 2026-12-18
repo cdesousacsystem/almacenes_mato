@@ -76,7 +76,7 @@
             <div class="col-md-12 mb-4">
                 <label for="select-iva" class="form-label">IVA:</label>
                 <div class="input-group mb-3">
-                    <select class="form-select" id="select-iva" name="iva">
+                    <select class="form-select" id="select-iva" name="iva" onchange="actualizarPvp3PorIva(true)">
                         <?php
                         while ($row = $resultadoIva->fetch_array()) {
                             echo "<option value='" . $row['valor'] . "'>" . $row['valor'] . "</option>";
@@ -87,6 +87,24 @@
                 </div>
             </div>
             <?php for ($i = 1; $i <= 3; $i++){
+                if ($i == 3) {
+                    // El PVP 3 se muestra con IVA, pero en la base de datos se guarda sin IVA
+                    // (campo oculto pvp3_sin_iva), igual que el resto de tarifas.
+                    ?>
+                    <div class="col-md-6 mb-3">
+                        <label for="margen3" class="form-label">% Margen 3:</label>
+                        <input type="number" class="form-control" id="margen3" name="margen3"
+                               onchange="actualizarPvp3DesdeMargen(true)">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="pvp3" class="form-label">P.V.P. 3 (IVA incluido):</label>
+                        <input type="number" class="form-control" id="pvp3"
+                               onchange="actualizarPvp3DesdePvp(true)">
+                        <input type="hidden" id="pvp3_sin_iva" name="pvp3">
+                    </div>
+                    <?php
+                    continue;
+                }
                 ?>
                 <div class="col-md-6 mb-3">
                     <label for="margen<?php echo $i; ?>" class="form-label">% Margen <?php echo $i; ?> <?php if ($i == 1) {?><span class="required">* </span><?php }?>:</label>
