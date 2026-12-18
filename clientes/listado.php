@@ -151,6 +151,21 @@
 <script>
     //VARIABLES NECESARIAS
     var table = $('#tabla_clientes');
+
+    // "Recargo" y "Precios IVA incluido" no pueden estar marcados a la vez en el mismo cliente:
+    // el recargo de equivalencia es para comercios y los precios IVA incluido para particulares.
+    function excluirRecargoIvaIncluido(casilla, idOtraCasilla) {
+        var otraCasilla = document.getElementById(idOtraCasilla);
+        if (casilla.checked && otraCasilla && otraCasilla.checked) {
+            otraCasilla.checked = false;
+            Swal.fire({
+                title: 'Recargo y Precios IVA incluido no pueden ir juntos',
+                text: 'Se ha desmarcado la otra opción.',
+                icon: 'info',
+                confirmButtonText: 'Ok!'
+            });
+        }
+    }
     let contactosList = [];
     let contactosListEditar = [];
     let dtoFamiliasList = [];

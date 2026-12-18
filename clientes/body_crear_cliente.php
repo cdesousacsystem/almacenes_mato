@@ -220,9 +220,19 @@ $resultadoIva = $conexion->query($sqlIva);
                 <div class="col-md-2 mb-5">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="recargo" name="recargo"
-                               value="si">
+                               value="si" onchange="excluirRecargoIvaIncluido(this, 'iva_inc_factura')">
                         <label class="form-check-label" for="recargo">
                             Recargo
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-5">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="iva_inc_factura" name="iva_inc_factura"
+                               value="s" onchange="excluirRecargoIvaIncluido(this, 'recargo')">
+                        <label class="form-check-label" for="iva_inc_factura"
+                               title="En los albaranes de este cliente se imprimen los precios con IVA incluido y solo el total">
+                            Precios IVA incluido
                         </label>
                     </div>
                 </div>

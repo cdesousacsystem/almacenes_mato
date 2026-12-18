@@ -61,9 +61,21 @@
     <div class="col-md-2 mb-5">
         <div class="form-check">
             <input class="form-check-input" type="checkbox" id="recargo_e" name="recargo"
-                   value="si" <?php if ($row['recargo'] == 'si') { echo "checked"; }?>>
+                   value="si" <?php if ($row['recargo'] == 'si') { echo "checked"; }?>
+                   onchange="excluirRecargoIvaIncluido(this, 'iva_inc_factura_e')">
             <label class="form-check-label" for="recargo_e">
                 Recargo
+            </label>
+        </div>
+    </div>
+    <div class="col-md-2 mb-5">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="iva_inc_factura_e" name="iva_inc_factura"
+                   value="s" <?php if ($row['iva_inc_factura'] == 's') { echo "checked"; }?>
+                   onchange="excluirRecargoIvaIncluido(this, 'recargo_e')">
+            <label class="form-check-label" for="iva_inc_factura_e"
+                   title="En los albaranes de este cliente se imprimen los precios con IVA incluido y solo el total">
+                Precios IVA incluido
             </label>
         </div>
     </div>
