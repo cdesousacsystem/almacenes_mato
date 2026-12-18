@@ -79,16 +79,20 @@
                     <button class="btn btn-primary" onclick="imprimirProforma(null)"><i
                                 class="fa-solid fa-print"></i> Proforma
                     </button>
+                    <?php if (comprobarPermiso('enviar_presupuesto')): ?>
                     <button class="btn btn-dark" onclick="modalEnvioCorreo(null, 'presupuesto')" disabled><i
                                 class="fa-solid fa-envelope"></i> Email PP
                     </button>
                     <button class="btn btn-dark" onclick="modalEnvioCorreo(null, 'proforma')" disabled><i
                                 class="fa-solid fa-envelope"></i> Email Proforma
                     </button>
+                    <?php endif; ?>
+                    <?php if (comprobarPermiso('convertir_presupuesto-a-albaran')): ?>
                     <button class="btn btn-info" id="boton_generar_albaran" style="display: none;"
                             onclick="generarAlbaran($('#id_presupuesto').val())"><i
                                 class="fa-solid fa-file-circle-plus"></i> Generar albarán
                     </button>
+                    <?php endif; ?>
                     <button class="btn btn-secondary" onclick="enviarFirma(null, null, null)"><i
                                 class="fa-solid fa-file-signature"></i> Firmar
                     </button>
@@ -176,6 +180,9 @@
 <script>
     //VARIABLES NECESARIAS
     var table = $('#tabla_presupuesto');
+    // Permisos del usuario para los botones que se pintan desde JS
+    const PUEDE_CONVERTIR_PRESUPUESTO_ALBARAN = <?php echo json_encode(comprobarPermiso('convertir_presupuesto-a-albaran')); ?>;
+    const PUEDE_ENVIAR_PRESUPUESTO = <?php echo json_encode(comprobarPermiso('enviar_presupuesto')); ?>;
 
     //METODOS GENERALES
     $(document).ready(function () {
@@ -219,15 +226,17 @@
                 {
                     "data": "id_presupuesto",
                     "render": function (data, type, row, meta) {
-                        const botonGenerarAlbaran = row.tiene_albaran ? '' :
+                        const botonGenerarAlbaran = (row.tiene_albaran || !PUEDE_CONVERTIR_PRESUPUESTO_ALBARAN) ? '' :
                             `<button class="btn btn-info" onclick="generarAlbaran('${data}')"><i class="fa-solid fa-file-circle-plus"></i> Generar albarán</button>`;
+                        const botonesEmail = !PUEDE_ENVIAR_PRESUPUESTO ? '' :
+                            `<button class="btn btn-dark" onclick="modalEnvioCorreo('${data}', 'presupuesto')"><i class="fa-solid fa-envelope"></i> Email PP</button>
+                                    <button class="btn btn-dark" onclick="modalEnvioCorreo('${data}', 'proforma')"><i class="fa-solid fa-envelope"></i> Email Proforma</button>`;
 
                         return `<div style="display: flex; justify-content: center; gap: 5px;">
                                     <button class="btn btn-warning" onclick="modalEditarPresupuesto('${data}',false)"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
                                     <button class="btn btn-primary" onclick="imprimirPresupuesto('${data}')"><i class="fa-solid fa-print"></i> Imprimir</button>
                                     <button class="btn btn-primary" onclick="imprimirProforma('${data}')"><i class="fa-solid fa-print"></i> Proforma</button>
-                                    <button class="btn btn-dark" onclick="modalEnvioCorreo('${data}', 'presupuesto')"><i class="fa-solid fa-envelope"></i> Email PP</button>
-                                    <button class="btn btn-dark" onclick="modalEnvioCorreo('${data}', 'proforma')"><i class="fa-solid fa-envelope"></i> Email Proforma</button>
+                                    ${botonesEmail}
                                     ${botonGenerarAlbaran}
                                 </div>
                             `;

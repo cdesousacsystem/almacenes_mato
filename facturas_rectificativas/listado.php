@@ -70,9 +70,11 @@
                     <button type="button" class="btn btn-primary" onclick="imprimirFactura(null)"><i
                                 class="fa-solid fa-print"></i>&nbsp;Imprimir
                     </button>
+                    <?php if (comprobarPermiso('enviar_factura-rectificativa')): ?>
                     <button type="button" class="btn btn-dark" onclick="modalEnvioCorreo(null)"><i
                                 class="fa-solid fa-envelope"></i> Email
                     </button>
+                    <?php endif; ?>
                     <button type="button" class="btn btn-info" onclick="facturaElectronica(null)"><i
                                 class="fa-solid fa-file"></i> FacturaE
                     </button>
@@ -113,6 +115,8 @@
 <script>
     //VARIABLES NECESARIAS
     var table = $('#tabla_facturas_rectivicativas');
+    // Permisos del usuario para los botones que se pintan desde JS
+    const PUEDE_ENVIAR_FACTURA_RECTIFICATIVA = <?php echo json_encode(comprobarPermiso('enviar_factura-rectificativa')); ?>;
     //METODOS GENERALES
     $(document).ready(function () {
         iniciarTabla();
@@ -159,7 +163,7 @@
                                     <button class="btn btn-warning" onclick="modalEditarFactura('${data}',false)"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
                                     <button class="btn btn-danger" onclick="cerrarFactura('${data}')" ${row.estado === 'cerrado' ? 'disabled' : ''}><i class="fa-solid fa-xmark"></i> Cerrar</button>
                                     <button class="btn btn-primary" onclick="imprimirFactura('${data}')"><i class="fa-solid fa-print"></i> Imprimir</button>
-                                    <button class="btn btn-dark" onclick="modalEnvioCorreo('${data}')"><i class="fa-solid fa-envelope"></i> Email</button>
+                                    ${PUEDE_ENVIAR_FACTURA_RECTIFICATIVA ? `<button class="btn btn-dark" onclick="modalEnvioCorreo('${data}')"><i class="fa-solid fa-envelope"></i> Email</button>` : ''}
                                     <button class="btn btn-info" onclick="facturaElectronica('${data}')"><i class="fa-solid fa-file"></i> FacturaE</button>
 
                                 </div>

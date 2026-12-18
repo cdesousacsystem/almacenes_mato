@@ -191,7 +191,7 @@ function sendemail($mail_username, $mail_userpassword, $mail_setFromEmail, $mail
     } else {
         $mensaje = "Documento de " . $tipoDoc . " número '$numeroDoc' ha sido enviado";
 
-        if ($tipoDoc = "pedido") {
+        if ($tipoDoc == "pedido") {
             //cambiamos el estado del pedido despues de enviar
             $sql_cerrar = "UPDATE pedidos SET estado = 'enviado' WHERE numero_pedido = '$numeroDoc'";
             $resultado_cerrar = mysqli_query($conexion, $sql_cerrar);

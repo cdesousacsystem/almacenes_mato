@@ -73,9 +73,11 @@
                     <button class="btn btn-primary" onclick="imprimirAlbaran(null)"><i
                                 class="fa-solid fa-print"></i> Imprimir
                     </button>
+                    <?php if (comprobarPermiso('enviar_albaran')): ?>
                     <button class="btn btn-dark" onclick="modalEnvioCorreo(null)"><i
                                 class="fa-solid fa-envelope"></i> Email
                     </button>
+                    <?php endif; ?>
                     <button type="button" class="btn btn-success" id="boton_guardar_albaran"
                             onclick="comprobarDatos(event, false)"><i
                                 class="fa-solid fa-floppy-disk"></i>&nbsp;Guardar
@@ -136,6 +138,8 @@
 <script>
     //VARIABLES NECESARIAS
     var table = $('#tabla_albaran');
+    // Permisos del usuario para los botones que se pintan desde JS
+    const PUEDE_ENVIAR_ALBARAN = <?php echo json_encode(comprobarPermiso('enviar_albaran')); ?>;
 
     //METODOS GENERALES
     $(document).ready(function () {
@@ -188,7 +192,7 @@
                         return `<div style="display: flex; justify-content: center; gap: 5px;">
                                     <button class="btn btn-warning" onclick="modalEditarAlbaran('${data}',false)"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
                                     <button class="btn btn-primary" onclick="imprimirAlbaran('${data}')"><i class="fa-solid fa-print"></i> Imprimir</button>
-                                    <button class="btn btn-dark" onclick="modalEnvioCorreo('${data}', 'albaran')"><i class="fa-solid fa-envelope"></i> Email</button>
+                                    ${PUEDE_ENVIAR_ALBARAN ? `<button class="btn btn-dark" onclick="modalEnvioCorreo('${data}', 'albaran')"><i class="fa-solid fa-envelope"></i> Email</button>` : ''}
                                 </div>
                             `;
                     }

@@ -350,6 +350,42 @@ function mostrarSubsubpermisos($subSubKey, $subSubValue, $permisosRol) {
             </div>
         </div>
         <!-- fin permisos editar -->
+          <!-- permisos conversión de documentos -->
+          <div class="contenedor-desplegable">
+            <div class="titulo-desplegable" onclick="toggleContenido('convertir')">
+                Permisos Conversión
+            </div>
+            <div id="contenido-permisos-convertir" class="contenido-desplegable">
+                    <div class="permisos-lista">
+                        <?php
+                        // Llamamos a la función organizarPermisos
+                        $arbol = organizarPermisos('convertir_', $conex);
+                        // Llamamos a la función mostrarArbol
+                        mostrarArbol($arbol, $permisosRol);
+                        ?>
+                    </div>
+                    <br>
+            </div>
+        </div>
+        <!-- fin permisos conversión de documentos -->
+          <!-- permisos envío por email -->
+          <div class="contenedor-desplegable">
+            <div class="titulo-desplegable" onclick="toggleContenido('enviar')">
+                Permisos Envío
+            </div>
+            <div id="contenido-permisos-enviar" class="contenido-desplegable">
+                    <div class="permisos-lista">
+                        <?php
+                        // Llamamos a la función organizarPermisos
+                        $arbol = organizarPermisos('enviar_', $conex);
+                        // Llamamos a la función mostrarArbol
+                        mostrarArbol($arbol, $permisosRol);
+                        ?>
+                    </div>
+                    <br>
+            </div>
+        </div>
+        <!-- fin permisos envío por email -->
         <br>
     </form>
     <script>
