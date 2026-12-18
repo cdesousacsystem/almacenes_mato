@@ -15,8 +15,18 @@ $values = [
     'estado' => $_POST['estado'],
     'tarifa' => $_POST['tarifa_activa'],
     'contado' => $_POST['contado'],
-    'notas' => $_POST['notas']
+    'notas' => $_POST['notas'],
+    'iva_incluido' => (isset($_POST['iva_incluido']) && $_POST['iva_incluido'] === '1') ? 1 : 0
 ];
+
+// Un albarán con precios IVA incluido no puede llevar recargo de equivalencia (el recargo sale del cliente)
+$clienteConRecargo = false;
+if ($values['iva_incluido'] === 1 && !empty($values['codigoCliente'])) {
+    $codigoClienteRecargo = mysqli_real_escape_string($conex, $values['codigoCliente']);
+    $resultadoRecargo = $conex->query("SELECT recargo FROM clientes WHERE codigo_cliente = '$codigoClienteRecargo'");
+    $filaRecargo = $resultadoRecargo ? $resultadoRecargo->fetch_assoc() : null;
+    $clienteConRecargo = $filaRecargo && $filaRecargo['recargo'] === 'si';
+}
 
 //COMPROBAMOS EL ULTIMO NUMERO ANTES DE INSERTAR
 $sqlUltimoNumero = "SELECT numero_albaran FROM albaranes ORDER BY numero_albaran DESC LIMIT 1";
@@ -34,6 +44,8 @@ $hora = date('H:i:s');
 //si cliente o iva vienen vacios, no se puede crear el albaran
 if (empty($values['codigoCliente']) || !isset($values['iva'])) {
     echo json_encode(['success' => false, 'mensaje' => 'Rellene los campos']);
+} elseif ($clienteConRecargo) {
+    echo json_encode(['success' => false, 'mensaje' => 'Este cliente tiene recargo de equivalencia: el albarán no puede ser IVA incluido']);
 } else {
 // Construimos la consulta SQL
     $sql = "INSERT INTO albaranes 
@@ -53,6 +65,7 @@ if (empty($values['codigoCliente']) || !isset($values['iva'])) {
                 notas,
                 total,
                 contado,
+                iva_incluido,
                 vmat,
                 vmano,
                 vdto,
@@ -74,6 +87,7 @@ if (empty($values['codigoCliente']) || !isset($values['iva'])) {
                 '{$values['notas']}',
                 '0',
                 '{$values['contado']}',
+                '{$values['iva_incluido']}',
                 '0',
                 '0',
                 '0',

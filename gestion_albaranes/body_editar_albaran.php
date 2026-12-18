@@ -109,6 +109,16 @@ $html_content = '
                         <input type="radio" name="contado" id="contado_no" value="0" ' . ($row['contado'] == '0' ? 'checked' : '') . '>
                     </div>
                 </div>
+                <div class="col-md-2 mb-2" style="font-size: 1.3em;"
+                     title="Al imprimir o enviar el albarán, los precios salen con IVA incluido y solo el total">
+                    <label class="form-label"><b>IVA incluido:</b></label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label for="iva_incluido_si_e">SI</label>
+                        <input type="radio" name="iva_incluido" id="iva_incluido_si_e" value="1" ' . ($row['iva_incluido'] == '1' ? 'checked' : '') . '>
+                        <label for="iva_incluido_no_e">NO</label>
+                        <input type="radio" name="iva_incluido" id="iva_incluido_no_e" value="0" ' . ($row['iva_incluido'] != '1' ? 'checked' : '') . '>
+                    </div>
+                </div>
                 <div class="col-md-2 mb-2">
                     <label for="tarifa_activa_e" class="form-label">Tarifa:</label>
                     <select name="tarifa_activa" class="form-select form-select-sm" id="tarifa_activa_e">

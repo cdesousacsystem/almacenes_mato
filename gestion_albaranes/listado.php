@@ -721,7 +721,7 @@
                     });
                 } else {
                     Swal.fire({
-                        title: 'Error al crear el albaran.',
+                        title: response.mensaje || 'Error al crear el albaran.',
                         icon: 'error',
                         confirmButtonText: 'Cerrar'
                     });

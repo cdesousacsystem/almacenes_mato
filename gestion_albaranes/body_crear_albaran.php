@@ -85,6 +85,14 @@ $id_sub_almacen = $row_sub_almacen['id_sub_almacen'];
                         NO<input type="radio" name="contado" id="contado" value="0" checked>
                     </div>
                 </div>
+                <div class="col-md-2 mb-2" style="font-size: 1.3em;"
+                     title="Al imprimir o enviar el albarán, los precios salen con IVA incluido y solo el total">
+                    <label class="form-label"><b>IVA incluido:</b></label>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        SI<input type="radio" name="iva_incluido" id="iva_incluido_si" value="1">
+                        NO<input type="radio" name="iva_incluido" id="iva_incluido_no" value="0" checked>
+                    </div>
+                </div>
                 <div class="col-md-2 mb-2">
                     <label for="tarifa_activa" class="form-label">Tarifa:</label>
                     <select class="form-select" id="tarifa_activa" name="tarifa_activa">
