@@ -8,12 +8,11 @@ $result = mysqli_query($conex, $sql);
 $factura = mysqli_fetch_assoc($result);
 $codigo_cliente = $factura['codigo_cliente'];
 $numero_factura = $factura['numero_factura'];
-$valorar = $factura['valorar'];
-$id_verifactu = $factura['id_verifactu'];
+$valorar = $factura['valorar'] ?? 'si';
 $sql = "SELECT * FROM facturas_rect_det WHERE id_factura = $id_factura ORDER BY id_factura_det ASC";
 $result = mysqli_query($conex, $sql);
 $detalles = [];
-if (mysqli_num_rows($result) != 0) {
+if ($result && mysqli_num_rows($result) != 0) {
     while ($row = mysqli_fetch_assoc($result)) {
         $detalles[] = $row;
     }
@@ -47,13 +46,14 @@ $provinciag = $filae['provincia'];
 $poblaciong = $filae['poblacion'];
 $iban = $filae['iban'];
 $email_empresa = $filae['email'];
-$web = $filae['web']
+$web = $filae['web'];
+$contacto = implode(' - ', array_filter([$web, $email_empresa]));
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Factura Rectificativa C-System</title>
+    <title>Factura Rectificativa</title>
     <style>
         body {
             font-family: 'Oswald', Arial, sans-serif;
@@ -126,7 +126,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
     <table class="header-table">
         <tr>
             <td style="width:70px;">
-                <img src="../../img/logo_empresa.png" class="logo" alt="C-System Logo">
+                <img src="../../img/logo_empresa.png" class="logo" alt="Logo">
             </td>
             <td style="padding-left: 20px;">
                 <div class="company-name"><?php echo $nombre; ?></div>
@@ -134,15 +134,9 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                     <?php echo $cifg; ?><br>
                     <?php echo $direcciong; ?><br>
                     <?php echo $cpg . ' ' . $poblaciong . ' - ' . strtoupper($provinciag); ?><br>
-                    Teléfonos. <?php echo $telg; ?><br>
-                    <?php echo $web . ' - ' . $email_empresa; ?>
+                    <?php if (!empty($telg)): ?>Teléfono: <?php echo $telg; ?><br><?php endif; ?>
+                    <?php echo $contacto; ?>
                 </div>
-            </td>
-            <td style="width:70px; text-align:center;">
-            <?php if (file_exists(__DIR__ . "/imgQR/$id_verifactu.png")): ?>
-                <img src="imgQR/<?php echo $id_verifactu; ?>.png" class="qr-img" alt="Código QR de la factura">
-                <a style="font-size:9px; ">VERI*FACTU – Factura verificable en la Sede Electrónica de la AEAT</a>
-            <?php endif; ?>
             </td>
         </tr>
     </table>
@@ -162,8 +156,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
     <table class="invoice-table">
         <tr>
             <th>FECHA</th>
-            <th>Nº FACTURA</th>
-            <th>FACTURA RECTIFICADA</th>
+            <th>Nº FACTURA RECTIFICATIVA</th>
             <th>CLIENTE</th>
             <th>NIF/CIF</th>
             <th>TELÉFONO</th>
@@ -172,7 +165,6 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
         <tr>
             <td><?php echo formatearFechaDmy($factura['fecha']); ?></td>
             <td><?php echo $numero_factura; ?></td>
-            <td><?php echo $factura['numero_factura_rectificada']; ?></td>
             <td><?php echo $filacli['codigo_cliente']; ?></td>
             <td><?php echo $filacli['cif']; ?></td>
             <td><?php echo $filacli['telefono'] . (empty($filacli['movil']) ? '' : ' / ' . $filacli['movil']); ?></td>
@@ -220,7 +212,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
         ?>
     </table>
     <?php if (!$is_last_page): ?>
-        <h3>Continua en la página <?php echo $current_page + 2; ?></h3>
+        <h3>Continúa en la página <?php echo $page_num + 2; ?></h3>
     <?php endif; ?>
 </div>
     <?php if ($is_last_page): ?>
@@ -254,40 +246,38 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                     <table style="width:100%;">
                         <tr>
                             <td class="label">TOTAL MATERIAL</td>
-                            <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vmat'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vmat'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                         <tr>
                             <td class="label">MANO DE OBRA</td>
-                            <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vmano'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vmano'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                         <tr>
                             <td class="label">RECARGOS</td>
-                            <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['recargos_valor'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vrecargos'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                         <tr>
                             <td class="label">DTO</td>
-                            <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vdto'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vdto'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                         <tr>
                             <td class="label">BASE IMPONIBLE</td>
-                            <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vbase'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vbase'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                         <tr>
                             <td class="label">IVA</td>
-                            <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['viva'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['viva'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                         <tr>
                             <td class="label total-final">TOTAL</td>
-                            <td class="value total-final"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['total'], 2, ",", ".") : '--'; ?> €</td>
+                            <td class="value total-final"><?php echo $valorar !== 'no' ? number_format($factura['total'], 2, ",", ".") : '--'; ?> €</td>
                         </tr>
                     </table>
                 </td>
             </tr>
         </table>
         <!-- LEGAL -->
-        <div class="legal-text">
-            En cumplimiento del Reglamento (UE) 2016/679 (RGPD) y de la Ley Orgánica 3/2018 (LOPDGDD), le informamos de que los datos personales contenidos en esta factura serán tratados por C-SYSTEM INFORMÁTICA PROFESIONAL Y TELECOMUNICACIONES, S.L., con la finalidad de gestionar la relación comercial, administrativa, contable y fiscal derivada de la prestación del servicio o suministro realizado. Los datos se conservarán durante los plazos legalmente establecidos y no serán cedidos a terceros salvo obligación legal. Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad dirigiéndose a info@csystem.es. Más información en www.csystem.es.
-        </div>
+        <div class="legal-text"></div>
     </div>
     <?php endif; ?>
 </div> 

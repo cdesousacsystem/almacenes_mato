@@ -13,12 +13,12 @@ if ($estado_factura == 'abierto') {
 } else {
     $numero_factura = $factura['numero_factura'];
 }
-$valorar = $factura['valorar'];
+$valorar = $factura['valorar'] ?? 'si';
 $id_verifactu = $factura['id_verifactu'];
 $sql = "SELECT * FROM facturas_det WHERE id_factura = $id_factura ORDER BY id_factura_det ASC";
 $result = mysqli_query($conex, $sql);
 $detalles = [];
-if (mysqli_num_rows($result) != 0) {
+if ($result && mysqli_num_rows($result) != 0) {
     while ($row = mysqli_fetch_assoc($result)) {
         $detalles[] = $row;
     }
@@ -52,13 +52,14 @@ $provinciag = $filae['provincia'];
 $poblaciong = $filae['poblacion'];
 $iban = $filae['iban'];
 $email_empresa = $filae['email'];
-$web = $filae['web']
+$web = $filae['web'];
+$contacto = implode(' - ', array_filter([$web, $email_empresa]));
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Factura C-System</title>
+    <title>Factura</title>
     <style>
         body {
             font-family: 'Oswald', Arial, sans-serif;
@@ -236,7 +237,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
             <table class="header-table">
                 <tr>
                     <td style="width:70px;">
-                        <img src="../../img/logo_empresa.png" class="logo" alt="C-System Logo">
+                        <img src="../../img/logo_empresa.png" class="logo" alt="Logo">
                     </td>
                     <td style="padding-left: 20px;">
                         <div class="company-name"><?php echo $nombre; ?></div>
@@ -244,8 +245,8 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                             <?php echo $cifg; ?><br>
                             <?php echo $direcciong; ?><br>
                             <?php echo $cpg . ' ' . $poblaciong . ' - ' . strtoupper($provinciag); ?><br>
-                            Teléfonos. <?php echo $telg; ?><br>
-                            <?php echo $web . ' - ' . $email_empresa; ?>
+                            <?php if (!empty($telg)): ?>Teléfono: <?php echo $telg; ?><br><?php endif; ?>
+                            <?php echo $contacto; ?>
                         </div>
                     </td>
                     <td style="width:70px; text-align:center;">
@@ -343,7 +344,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                 ?>
             </table>
             <?php if (!$is_last_page): ?>
-                <h3>Continua en la página <?php echo $current_page + 2; ?></h3>
+                <h3>Continúa en la página <?php echo $page_num + 2; ?></h3>
             <?php endif; ?>
         </div>
         <?php if ($is_last_page): ?>
@@ -379,43 +380,43 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                             <table style="width:100%;">
                                 <tr>
                                     <td class="label">TOTAL MATERIAL</td>
-                                    <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vmat'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vmat'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">MANO DE OBRA</td>
-                                    <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vmano'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vmano'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">RECARGOS</td>
-                                    <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['recargos_valor'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vrecargos'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">DTO</td>
-                                    <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vdto'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vdto'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">BASE IMPONIBLE</td>
-                                    <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['vbase'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['vbase'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">IVA</td>
-                                    <td class="value"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['viva'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($factura['viva'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label total-final">TOTAL</td>
-                                    <td class="value total-final"><?php echo $factura['valorar'] !== 'no' ? number_format($factura['total'], 2, ",", ".") : '--'; ?>
+                                    <td class="value total-final"><?php echo $valorar !== 'no' ? number_format($factura['total'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
