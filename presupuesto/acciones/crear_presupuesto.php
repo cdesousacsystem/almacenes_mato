@@ -15,8 +15,18 @@ $values = [
     'estado' => $_POST['estado'],
     'tarifa' => $_POST['tarifa_activa'],
     'valorar_presupuesto' => $_POST['valorar'],
-    'notas' => $_POST['notas']
+    'notas' => $_POST['notas'],
+    'iva_incluido' => (isset($_POST['iva_incluido']) && $_POST['iva_incluido'] === '1') ? 1 : 0
 ];
+
+// Un presupuesto con precios IVA incluido no puede llevar recargo de equivalencia (el recargo sale del cliente)
+$clienteConRecargo = false;
+if ($values['iva_incluido'] === 1 && !empty($values['codigoCliente'])) {
+    $codigoClienteRecargo = mysqli_real_escape_string($conex, $values['codigoCliente']);
+    $resultadoRecargo = $conex->query("SELECT recargo FROM clientes WHERE codigo_cliente = '$codigoClienteRecargo'");
+    $filaRecargo = $resultadoRecargo ? $resultadoRecargo->fetch_assoc() : null;
+    $clienteConRecargo = $filaRecargo && $filaRecargo['recargo'] === 'si';
+}
 
 //COMPROBAMOS EL ULTIMO NUMERO ANTES DE INSERTAR
 $sqlUltimoNumero = "SELECT numero_presupuesto FROM presupuestos ORDER BY numero_presupuesto DESC LIMIT 1";
@@ -31,6 +41,8 @@ if ($resultadoUltimoNumero->num_rows > 0) {
 //si cliente o iva vienen vacios, no se puede crear el presupuesto
 if (empty($values['codigoCliente']) || !isset($values['iva'])) {
     echo json_encode(['success' => false, 'mensaje' => 'Rellene los campos']);
+} elseif ($clienteConRecargo) {
+    echo json_encode(['success' => false, 'mensaje' => 'Este cliente tiene recargo de equivalencia: el presupuesto no puede ser IVA incluido']);
 } else {
 // Construimos la consulta SQL
     $sql = "INSERT INTO presupuestos 
@@ -53,7 +65,8 @@ if (empty($values['codigoCliente']) || !isset($values['iva'])) {
                 vmano,
                 vdto,
                 viva,
-                vbase
+                vbase,
+                iva_incluido
             ) VALUES (
                 '$ultimoNumero',
                 '{$values['fecha']}',
@@ -73,7 +86,8 @@ if (empty($values['codigoCliente']) || !isset($values['iva'])) {
                 '0',
                 '0',
                 '0',
-                '0'
+                '0',
+                '{$values['iva_incluido']}'
             )";
     $resultInsertar = $conex->query($sql);
 

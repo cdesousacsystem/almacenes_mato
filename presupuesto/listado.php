@@ -766,7 +766,7 @@
                     });
                 } else {
                     Swal.fire({
-                        title: 'Error al crear el presupuesto.',
+                        title: response.mensaje || 'Error al crear el presupuesto.',
                         icon: 'error',
                         confirmButtonText: 'Cerrar'
                     });

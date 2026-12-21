@@ -131,6 +131,16 @@ $html_content = '
                         <input type="radio" name="valorar" id="valorar_no" value="no" ' . ($row['valorar'] == 'no' ? 'checked' : '') . '>
                     </div>
                 </div>
+                <div class="col-md-2 mb-2"
+                     title="Al imprimir o enviar el presupuesto, los precios salen con IVA incluido y solo el total">
+                    <label class="form-label">IVA incluido:</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <label for="iva_incluido_si_e">SI</label>
+                        <input type="radio" name="iva_incluido" id="iva_incluido_si_e" value="1" ' . (($row['iva_incluido'] ?? 0) == '1' ? 'checked' : '') . '>
+                        <label for="iva_incluido_no_e">NO</label>
+                        <input type="radio" name="iva_incluido" id="iva_incluido_no_e" value="0" ' . (($row['iva_incluido'] ?? 0) != '1' ? 'checked' : '') . '>
+                    </div>
+                </div>
                 <div class="col-md-5 mb-2">
                     <label for="notas_e" class="form-label">Notas:</label>
                     <textarea class="form-control" id="notas_e" name="notas" rows="1">' . $row["notas"] . '</textarea>

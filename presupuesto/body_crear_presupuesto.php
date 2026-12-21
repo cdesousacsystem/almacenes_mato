@@ -95,6 +95,14 @@ $id_sub_almacen = $row_sub_almacen['id_sub_almacen'];
                         NO<input type="radio" name="valorar" id="valorar" value="no">
                     </div>
                 </div>
+                <div class="col-md-2 mb-2"
+                     title="Al imprimir o enviar el presupuesto, los precios salen con IVA incluido y solo el total">
+                    <label class="form-label">IVA incluido:</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        SI<input type="radio" name="iva_incluido" id="iva_incluido_si" value="1">
+                        NO<input type="radio" name="iva_incluido" id="iva_incluido_no" value="0" checked>
+                    </div>
+                </div>
                 <div class="col-md-5 mb-2">
                     <label for="notas" class="form-label">Notas:</label>
                     <textarea class="form-control" id="notas" name="notas" rows="1"></textarea>

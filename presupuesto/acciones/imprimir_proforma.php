@@ -7,11 +7,15 @@ $sql = "SELECT * FROM presupuestos WHERE id_presupuesto = $id_presupuesto";
 $result = mysqli_query($conex, $sql);
 $presupuesto = mysqli_fetch_assoc($result);
 $codigo_cliente = $presupuesto['codigo_cliente'];
-$valorar = $presupuesto['valorar'];
+$valorar = $presupuesto['valorar'] ?? 'si';
+// Presupuesto "IVA incluido": precios con IVA en las líneas y solo el total (lo guardado en BD no cambia)
+$ivaIncluido = ($presupuesto['iva_incluido'] ?? 0) == 1;
+$porcentajeIva = (float)$presupuesto['iva'];
+$factorIva = 1 + $porcentajeIva / 100;
 $sql = "SELECT * FROM presupuestos_det WHERE id_presupuesto = $id_presupuesto ORDER BY id_presupuesto_det ASC";
 $result = mysqli_query($conex, $sql);
 $detalles = [];
-if (mysqli_num_rows($result) != 0) {
+if ($result && mysqli_num_rows($result) != 0) {
     while ($row = mysqli_fetch_assoc($result)) {
         $detalles[] = $row;
     }
@@ -243,15 +247,15 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                 <tr>
                     <td style="width:70px;">
                         <img src="<?php echo htmlspecialchars($logo_src, ENT_QUOTES, 'UTF-8'); ?>" class="logo"
-                             alt="C-System Logo">
+                             alt="Logo">
                     </td>
                     <td class="company-info">
                         <div class="company-name"><?php echo $nombre; ?></div>
                         <div class="company-details">
                             <?php echo $cifg; ?><br>
                             <?php echo $direcciong; ?><br>
-                            <?php echo $cpg . ' ' . $poblaciong . ' - ' . strtoupper($provinciag); ?><br>
-                            Teléfonos. <?php echo $telg; ?>
+                            <?php echo $cpg . ' ' . $poblaciong . ' - ' . strtoupper($provinciag); ?>
+                            <?php if (!empty($telg)): ?><br>Teléfono: <?php echo $telg; ?><?php endif; ?>
                         </div>
                     </td>
                     <td style="width:70px; text-align:center;">
@@ -284,7 +288,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                 <tr>
                     <td><?php echo formatearFechaDmy($presupuesto['fecha']); ?></td>
                     <td><?php echo $numero_presupuesto; ?></td>
-                    <td><?php echo $filacli['numero_cliente']; ?></td>
+                    <td><?php echo $filacli['codigo_cliente']; ?></td>
                     <td><?php echo $filacli['cif']; ?></td>
                     <td><?php echo $filacli['telefono'] . (empty($filacli['movil']) ? '' : ' / ' . $filacli['movil']); ?></td>
                     <td><?php echo ($page_num + 1) . '/' . $num_pages; ?></td>
@@ -292,6 +296,34 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
             </table>
             <!-- ITEMS -->
             <table class="items-table">
+                <?php if ($ivaIncluido): ?>
+                <tr>
+                    <th style="width:55%;">DESCRIPCIÓN</th>
+                    <th style="width:15%;">P.UNIDAD (IVA INCL.)</th>
+                    <th style="width:10%;">CANT</th>
+                    <th style="width:10%;">DTO%</th>
+                    <th style="width:10%;">IMPORTE</th>
+                </tr>
+                <?php
+                    foreach ($current_page_details as $detalle) {
+                        ?>
+                        <tr>
+                            <td style="text-align:center;"><?php echo $detalle['descripcion']; ?></td>
+                            <?php if ($valorar != "no"): ?>
+                            <td style="text-align:center;"><?php echo number_format($detalle['precio_uni'] * $factorIva, 2, ",", "."); ?></td>
+                            <td style="text-align:center;"><?php echo $detalle['cantidad']; ?></td>
+                            <td style="text-align:center;"><?php echo number_format($detalle['dto'], 2, ",", "."); ?></td>
+                            <td style="text-align:right;"><?php echo number_format($detalle['importe'] * $factorIva, 2, ",", "."); ?></td>
+                            <?php else: ?>
+                            <td style="text-align:center;">-</td>
+                            <td style="text-align:center;"><?php echo $detalle['cantidad']; ?></td>
+                            <td style="text-align:center;">-</td>
+                            <td style="text-align:right;">-</td>
+                            <?php endif; ?>
+                        </tr>
+                        <?php
+                    }
+                else: ?>
                 <tr>
                     <th style="width:50%;">DESCRIPCIÓN</th>
                     <th style="width:10%;">P.UNIDAD</th>
@@ -328,10 +360,11 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                         <?php
                     }
                 }
+                endif;
                 ?>
             </table>
             <?php if (!$is_last_page): ?>
-                <h3>Continua en la página <?php echo $current_page + 2; ?></h3>
+                <h3>Continúa en la página <?php echo $page_num + 2; ?></h3>
             <?php endif; ?>
         </div>
         <?php if ($is_last_page): ?>
@@ -365,36 +398,53 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                         </td>
                         <td style="width:50%; vertical-align:top;">
                             <table style="width:100%;">
+                                <?php if ($ivaIncluido): ?>
+                                <?php if ((float)$presupuesto['vdto'] > 0): ?>
+                                <tr>
+                                    <td class="label">DESCUENTOS</td>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($presupuesto['vdto'] * $factorIva, 2, ",", ".") : '--'; ?>
+                                        €
+                                    </td>
+                                </tr>
+                                <?php endif; ?>
+                                <tr>
+                                    <td class="label total-final">TOTAL (IVA <?php echo number_format($porcentajeIva, 0, ",", "."); ?>% INCLUIDO)</td>
+                                    <td class="value total-final"><?php echo $valorar !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--'; ?>
+                                        €
+                                    </td>
+                                </tr>
+                                <?php else: ?>
                                 <tr>
                                     <td class="label">SUBTOTAL</td>
-                                    <td class="value"><?php echo $presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vmat'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($presupuesto['vmat'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">DESCUENTOS</td>
-                                    <td class="value"><?php echo $presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vdto'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($presupuesto['vdto'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">BASE IMPONIBLE</td>
-                                    <td class="value"><?php echo $presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vbase'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($presupuesto['vbase'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label">IVA</td>
-                                    <td class="value"><?php echo $presupuesto['valorar'] !== 'no' ? number_format($presupuesto['viva'], 2, ",", ".") : '--'; ?>
+                                    <td class="value"><?php echo $valorar !== 'no' ? number_format($presupuesto['viva'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="label total-final">TOTAL</td>
-                                    <td class="value total-final"><?php echo $presupuesto['valorar'] !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--'; ?>
+                                    <td class="value total-final"><?php echo $valorar !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--'; ?>
                                         €
                                     </td>
                                 </tr>
+                                <?php endif; ?>
                             </table>
                         </td>
                     </tr>

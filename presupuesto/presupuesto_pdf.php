@@ -9,6 +9,10 @@ $presupuesto = mysqli_fetch_assoc($result);
 $codigo_cliente = $presupuesto['codigo_cliente'];
 $numero_presupuesto = $presupuesto['numero_presupuesto'];
 $valorar = $presupuesto['valorar'] ?? 'si';
+// Presupuesto "IVA incluido": precios con IVA en las líneas y solo el total (lo guardado en BD no cambia)
+$ivaIncluido = ($presupuesto['iva_incluido'] ?? 0) == 1;
+$porcentajeIva = (float)$presupuesto['iva'];
+$factorIva = 1 + $porcentajeIva / 100;
 $sql = "SELECT * FROM presupuestos_det WHERE id_presupuesto = $id_presupuesto ORDER BY id_presupuesto_det ASC";
 $result = mysqli_query($conex, $sql);
 $detalles = [];
@@ -152,6 +156,34 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
     </table>
     <!-- ITEMS -->
     <table class="items-table">
+        <?php if ($ivaIncluido): ?>
+        <tr>
+            <th style="width:55%;">DESCRIPCIÓN</th>
+            <th style="width:15%;">P.UNIDAD (IVA INCL.)</th>
+            <th style="width:10%;">CANT</th>
+            <th style="width:10%;">DTO%</th>
+            <th style="width:10%;">IMPORTE</th>
+        </tr>
+        <?php
+            foreach ($current_page_details as $detalle) {
+                ?>
+                <tr>
+                    <td style="text-align:center;"><?php echo $detalle['descripcion']; ?></td>
+                    <?php if ($valorar != "no"): ?>
+                    <td style="text-align:center;"><?php echo number_format($detalle['precio_uni'] * $factorIva, 2, ",", "."); ?></td>
+                    <td style="text-align:center;"><?php echo $detalle['cantidad']; ?></td>
+                    <td style="text-align:center;"><?php echo number_format($detalle['dto'], 2, ",", "."); ?></td>
+                    <td style="text-align:right;"><?php echo number_format($detalle['importe'] * $factorIva, 2, ",", "."); ?></td>
+                    <?php else: ?>
+                    <td style="text-align:center;">-</td>
+                    <td style="text-align:center;"><?php echo $detalle['cantidad']; ?></td>
+                    <td style="text-align:center;">-</td>
+                    <td style="text-align:right;">-</td>
+                    <?php endif; ?>
+                </tr>
+                <?php
+            }
+        else: ?>
         <tr>
             <th style="width:50%;">DESCRIPCIÓN</th>
             <th style="width:10%;">P.UNIDAD</th>
@@ -188,6 +220,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                 <?php
             }
         }
+        endif;
         ?>
     </table>
     <?php if ($is_last_page):?>
@@ -222,7 +255,22 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                         </table>
                     </td>
                     <td style="width:50%; vertical-align:top;">
-                        <table style="width:100%;">
+                        <table style="width:100%;">';
+    if ($ivaIncluido) {
+        if ((float)$presupuesto['vdto'] > 0) {
+            $footerHTML .= '
+                            <tr>
+                                <td class="label">DESCUENTOS</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vdto'] * $factorIva, 2, ",", ".") : '--') . ' €</td>
+                            </tr>';
+        }
+        $footerHTML .= '
+                            <tr>
+                                <td class="label total-final">TOTAL (IVA ' . number_format($porcentajeIva, 0, ",", ".") . '% INCLUIDO)</td>
+                                <td class="value total-final">' . ($valorar !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--') . ' €</td>
+                            </tr>';
+    } else {
+        $footerHTML .= '
                             <tr>
                                 <td class="label">TOTAL MATERIAL</td>
                                 <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vmat'], 2, ",", ".") : '--') . ' €</td>
@@ -250,7 +298,9 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                             <tr>
                                 <td class="label total-final">TOTAL</td>
                                 <td class="value total-final">' . ($valorar !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--') . ' €</td>
-                            </tr>
+                            </tr>';
+    }
+    $footerHTML .= '
                         </table>
                     </td>
                 </tr>
