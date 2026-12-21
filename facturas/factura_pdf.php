@@ -12,12 +12,13 @@ if ($estado_factura == 'abierto'){
     $numero_factura = $factura['numero_borrador'];
 } else {
     $numero_factura = $factura['numero_factura'];
-}$valorar = $factura['valorar'];
+}
+$valorar = $factura['valorar'] ?? 'si';
 $id_verifactu = $factura['id_verifactu'];
-$sql = "SELECT * FROM facturas_det WHERE id_factura = $id_factura AND linea != 1 ORDER BY id_factura_det ASC";
+$sql = "SELECT * FROM facturas_det WHERE id_factura = $id_factura ORDER BY id_factura_det ASC";
 $result = mysqli_query($conex, $sql);
 $detalles = [];
-if (mysqli_num_rows($result) != 0) {
+if ($result && mysqli_num_rows($result) != 0) {
     while ($row = mysqli_fetch_assoc($result)) {
         $detalles[] = $row;
     }
@@ -52,7 +53,10 @@ $provinciag = $filae['provincia'];
 $poblaciong = $filae['poblacion'];
 $iban = $filae['iban'];
 $email_empresa = $filae['email'];
-$web = $filae['web']
+$web = $filae['web'];
+$logo_src = realpath(__DIR__ . '/../img/logo_empresa.png');
+$qr_src = realpath(__DIR__ . "/acciones/imgQR/$id_verifactu.png");
+$contacto = implode(' - ', array_filter([$web, $email_empresa]));
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -104,7 +108,9 @@ $is_last_page = ($page_num == $num_pages - 1);
         <tr>
             <td style="width:70px;">
                 <div>
-                    <img src="../img/logo-c-system.png" class="logo" alt="C-System Logo">
+                    <?php if ($logo_src): ?>
+                        <img src="<?php echo htmlspecialchars($logo_src, ENT_QUOTES, 'UTF-8'); ?>" class="logo" alt="Logo">
+                    <?php endif; ?>
                 </div>
             </td>
             <td style="padding-left: 20px;">
@@ -113,13 +119,13 @@ $is_last_page = ($page_num == $num_pages - 1);
                     <?php echo $cifg; ?><br>
                     <?php echo $direcciong; ?><br>
                     <?php echo $cpg . ' ' . $poblaciong . ' - ' . strtoupper($provinciag); ?><br>
-                    Teléfonos. <?php echo $telg; ?><br>
-                    <?php echo $web . ' - ' . $email_empresa; ?>
+                    <?php if (!empty($telg)): ?>Teléfono: <?php echo $telg; ?><br><?php endif; ?>
+                    <?php echo $contacto; ?>
                 </div>
             </td>
             <td style="width:70px; text-align:center;">
-                <?php if (file_exists(__DIR__ . "/acciones/imgQR/$id_verifactu.png")): ?>
-                    <img src="../facturas/acciones/imgQR/<?php echo $id_verifactu; ?>.png" class="qr-img" alt="Código QR de la factura">
+                <?php if (!empty($id_verifactu) && $qr_src): ?>
+                    <img src="<?php echo htmlspecialchars($qr_src, ENT_QUOTES, 'UTF-8'); ?>" class="qr-img" alt="Código QR de la factura">
                     <a style="font-size:9px; ">VERI*FACTU – Factura verificable en la Sede Electrónica de la AEAT</a>
                 <?php endif; ?>
             </td>
@@ -237,31 +243,31 @@ $is_last_page = ($page_num == $num_pages - 1);
                         <table style="width:100%;">
                             <tr>
                                 <td class="label">TOTAL MATERIAL</td>
-                                <td class="value">' . ($factura['valorar'] !== 'no' ? number_format($factura['vmat'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($factura['vmat'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">MANO DE OBRA</td>
-                                <td class="value">' . ($factura['valorar'] !== 'no' ? number_format($factura['vmano'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($factura['vmano'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">RECARGOS</td>
-                                <td class="value">' . ($factura['valorar'] !== 'no' ? number_format($factura['recargos_valor'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($factura['vrecargos'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">DTO</td>
-                                <td class="value">' . ($factura['valorar'] !== 'no' ? number_format($factura['vdto'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($factura['vdto'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">BASE IMPONIBLE</td>
-                                <td class="value">' . ($factura['valorar'] !== 'no' ? number_format($factura['vbase'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($factura['vbase'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">IVA</td>
-                                <td class="value">' . ($factura['valorar'] !== 'no' ? number_format($factura['viva'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($factura['viva'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label total-final">TOTAL</td>
-                                <td class="value total-final">' . ($factura['valorar'] !== 'no' ? number_format($factura['total'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value total-final">' . ($valorar !== 'no' ? number_format($factura['total'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                         </table>
                     </td>
@@ -271,6 +277,7 @@ $is_last_page = ($page_num == $num_pages - 1);
             <div class="legal-text"></div>
         </div>
     ';
+        echo $footerHTML;
         ?>
     <?php endif; ?>
     <?php if (!$is_last_page): ?>
