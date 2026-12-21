@@ -63,7 +63,11 @@
                     let codigocliente = document.getElementById('select-cliente' + editar).value;
                     let fecha = document.getElementById('fecha' + editar).value;
 
-                    //buscar si el articulo tiene descuento para el cliente en base de datos
+                    // Al cambiar de artículo no se arrastra el descuento del anterior
+                    document.getElementById('dto_articulo' + editar).value = '0';
+                    recalcularImporteDetalle(nuevo);
+
+                    // Descuento del cliente para este artículo (artículo > familia > general)
                     $.ajax({
                         url: 'detalles/acciones/obtener_descuento_cliente.php',
                         type: 'POST',
@@ -74,15 +78,18 @@
                         },
                         dataType: 'json',
                         success: function (data) {
-                            if (data.success) {
-                                if (data.precio_fijo) {
-                                    document.getElementById('precio_articulo' + editar).value = data.precio_fijo;
-                                }
-                                if (data.dto1) {
-                                    document.getElementById('dto_articulo' + editar).value = data.dto1;
-
-                                }
+                            // Si mientras tanto se ha elegido otro artículo, no se aplica
+                            if (!data.success || document.getElementById('id_articulo' + editar).value != id_articulo) {
+                                return;
                             }
+                            if (data.dto) {
+                                document.getElementById('dto_articulo' + editar).value = data.dto;
+                            } else if (data.descuento_euros) {
+                                var campoPrecio = document.getElementById('precio_articulo' + editar);
+                                var precioConDescuento = Math.max(0, parseNumeroDetalle(campoPrecio.value) - parseFloat(data.descuento_euros));
+                                campoPrecio.value = parseFloat(precioConDescuento.toFixed(4));
+                            }
+                            recalcularImporteDetalle(nuevo);
                         },
                     });
 
