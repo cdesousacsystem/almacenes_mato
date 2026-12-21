@@ -8,11 +8,11 @@ $result = mysqli_query($conex, $sql);
 $presupuesto = mysqli_fetch_assoc($result);
 $codigo_cliente = $presupuesto['codigo_cliente'];
 $numero_presupuesto = $presupuesto['numero_presupuesto'];
-$valorar = $presupuesto['valorar'];
-$sql = "SELECT * FROM presupuestos_det WHERE id_presupuesto = $id_presupuesto AND linea != 1 ORDER BY id_presupuesto_det ASC";
+$valorar = $presupuesto['valorar'] ?? 'si';
+$sql = "SELECT * FROM presupuestos_det WHERE id_presupuesto = $id_presupuesto ORDER BY id_presupuesto_det ASC";
 $result = mysqli_query($conex, $sql);
 $detalles = [];
-if (mysqli_num_rows($result) != 0) {
+if ($result && mysqli_num_rows($result) != 0) {
     while ($row = mysqli_fetch_assoc($result)) {
         $detalles[] = $row;
     }
@@ -46,12 +46,16 @@ $direcciong = $filae['direccion'];
 $provinciag = $filae['provincia'];
 $poblaciong = $filae['poblacion'];
 $iban = $filae['iban'];
+$email_empresa = $filae['email'] ?? '';
+$web = $filae['web'] ?? '';
+$contacto = implode(' - ', array_filter([$web, $email_empresa]));
+$logo_src = realpath(__DIR__ . '/../img/logo_empresa.png');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Presupuesto C-System</title>
+    <title>Proforma</title>
     <style>
         body {
             font-family: 'Oswald', Arial, sans-serif;
@@ -96,7 +100,9 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
     <table class="header-table">
         <tr>
             <td style="width:70px;">
-                <img src="../img/logo-c-system.png" class="logo" alt="C-System Logo">
+                <?php if ($logo_src): ?>
+                    <img src="<?php echo htmlspecialchars($logo_src, ENT_QUOTES, 'UTF-8'); ?>" class="logo" alt="Logo">
+                <?php endif; ?>
             </td>
             <td style="padding-left: 20px;">
                 <div class="company-name"><?php echo $nombre; ?></div>
@@ -104,8 +110,8 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                     <?php echo $cifg; ?><br>
                     <?php echo $direcciong; ?><br>
                     <?php echo $cpg . ' ' . $poblaciong . ' - ' . strtoupper($provinciag); ?><br>
-                    Teléfonos. <?php echo $telg; ?><br>
-                    www.csystem.es - info@csystem.es
+                    <?php if (!empty($telg)): ?>Teléfono: <?php echo $telg; ?><br><?php endif; ?>
+                    <?php echo $contacto; ?>
                 </div>
             </td>
             <td style="width:70px; text-align:center;">
@@ -138,7 +144,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
         <tr>
             <td><?php echo formatearFechaDmy($presupuesto['fecha']); ?></td>
             <td><?php echo $numero_presupuesto; ?></td>
-            <td><?php echo $filacli['numero_cliente']; ?></td>
+            <td><?php echo $filacli['codigo_cliente']; ?></td>
             <td><?php echo $filacli['cif']; ?></td>
             <td><?php echo $filacli['telefono'] . (empty($filacli['movil']) ? '' : ' / ' . $filacli['movil']); ?></td>
             <td><?php echo ($page_num + 1) . '/' . $num_pages; ?></td>
@@ -219,31 +225,31 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                         <table style="width:100%;">
                             <tr>
                                 <td class="label">TOTAL MATERIAL</td>
-                                <td class="value">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vmat'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vmat'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">MANO DE OBRA</td>
-                                <td class="value">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vmano'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vmano'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">RECARGOS</td>
-                                <td class="value">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['recargos_valor'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vrecargos'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">DTO</td>
-                                <td class="value">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vdto'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vdto'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">BASE IMPONIBLE</td>
-                                <td class="value">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['vbase'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['vbase'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label">IVA</td>
-                                <td class="value">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['viva'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value">' . ($valorar !== 'no' ? number_format($presupuesto['viva'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                             <tr>
                                 <td class="label total-final">TOTAL</td>
-                                <td class="value total-final">' . ($presupuesto['valorar'] !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--') . ' €</td>
+                                <td class="value total-final">' . ($valorar !== 'no' ? number_format($presupuesto['total'], 2, ",", ".") : '--') . ' €</td>
                             </tr>
                         </table>
                     </td>
@@ -253,6 +259,7 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
             <div class="legal-text"></div>
         </div>
     ';
+    echo $footerHTML;
     ?>
     <?php endif; ?>
     <?php if (!$is_last_page): ?>

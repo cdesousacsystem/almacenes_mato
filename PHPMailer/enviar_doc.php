@@ -27,7 +27,7 @@ switch ($_REQUEST['tipo']) {
         $numeroDoc = $_REQUEST["numero_presupuesto"];
         $nombreDoc = "PROFORMA_";
         ob_start();
-        include("../presupuesto/presupuesto_pdf.php");
+        include("../presupuesto/proforma_pdf.php");
         $html = ob_get_clean();
         break;
     case 'albaran':
