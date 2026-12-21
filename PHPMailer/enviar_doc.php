@@ -209,12 +209,12 @@ if ($numeroDoc != "") {
     /*Configuracion de variables para enviar el correo*/
     $mail_username="admin@appsanroque.com";
     $mail_userpassword="4*6of05Gz";
-    $mail_setFromEmail="info@amalio.net";
+    $mail_setFromEmail="XXXX";
     $mail_setFromName = "";
     $txt_message = "<div style='width:180px;height:60px;'><img src='../img/Cabecera_factura_appsanroque.jpg' style='width:110px;'></div>
                  <br><br><br><p>DEPARTAMENTO COMERCIAL.</p><br><br>Adjuntamos a este correo el siguiente documento:
                  <br> Un cordial saludo.<br>
-                 <br>AMALIO MATERIALES DE CONSTRUCCION S.L.<br> Badajoz (Espa&ntilde;a)";
+                 <br>XXXX<br> Badajoz (Espa&ntilde;a)";
     $mail_addAddress = $email;
     $mail_subject = "ENVIO DE DOCUMENTO";
     $template = "";

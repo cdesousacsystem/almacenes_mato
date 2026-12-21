@@ -41,69 +41,27 @@ if (!empty($albaran['forma_pago'])) {
     $resultFormaPagos = 'Sin Asignar';
 }
 
-if (!empty($albaran['id_ruta'])) {
-    $sqlRuta = "SELECT nombre FROM rutas WHERE id = " . $albaran['id_ruta'];
-    $resultRuta = $conex->query($sqlRuta);
-    $rowRuta = $resultRuta->fetch_array();
-    $resultRuta = $rowRuta['nombre'];
-} else {
-    $resultRuta = 'Sin Asignar';
-}
-
-if (!empty($albaran['id_repartidor'])) {
-    $sqlRepartidor = "SELECT nombre FROM repartidores WHERE id = " . $albaran['id_repartidor'];
-    $resultRepartidor = $conex->query($sqlRepartidor);
-    $rowRepartidor = $resultRepartidor->fetch_array();
-    $resultRepartidor = $rowRepartidor['nombre'];
-} else {
-    $resultRepartidor = 'Sin Asignar';
-}
-
-if ($albaran['n_bultos'] != '' && $albaran['n_bultos'] != 0) {
-    $n_bultos = $albaran['n_bultos'];
-} else {
-    $n_bultos = 'Sin Asignar';
-}
-
-if ($albaran['peso'] != '' && $albaran['peso'] != 0) {
-    $peso_bultos = $albaran['peso'];
-} else {
-    $peso_bultos = 'Sin Asignar';
-}
-
 $sqlcli = "select * from clientes where codigo_cliente='" . $codigo_cliente . "' limit 1";
 $rescli = mysqli_query($conex, $sqlcli);
 $filacli = mysqli_fetch_array($rescli);
 
-$id_serie = $albaran['id_serie'];
+// mPDF necesita la ruta del archivo en disco, no una URL relativa
 $logo_src = realpath(__DIR__ . '/../img/logo_empresa.png');
-$logo_serie_path = __DIR__ . '/../series_venta/logos/' . $id_serie . '.jpg';
-if (!empty($id_serie) && file_exists($logo_serie_path)) {
-    $logo_src = realpath($logo_serie_path);
-}
 
-$sql_serie = "SELECT id_delegacion, serie_albaran FROM series_venta WHERE id = '$id_serie'";
-$resultado_serie = $conex->query($sql_serie);
-$row_serie = $resultado_serie->fetch_assoc();
-$id_delegacion = $row_serie['id_delegacion'];
-$numero_albaran = $row_serie['serie_albaran'] . '-' . $albaran['numero_albaran'];
+$numero_albaran = $albaran['numero_albaran'];
 
-$sql_empresa = "SELECT id_empresa, iban FROM delegaciones WHERE id = '$id_delegacion'";
-$resultado_empresa = $conex->query($sql_empresa);
-$row_empresa = $resultado_empresa->fetch_assoc();
-$id_empresa = $row_empresa['id_empresa'];
-
-$sqle = "SELECT * FROM empresas WHERE id='$id_empresa' limit 1";
+// Datos de la empresa: mismos que en la impresión (gestion_albaranes/acciones/imprimir_albaran.php)
+$sqle = "select * from generales where id_general='1' limit 1";
 $rese = mysqli_query($conex, $sqle);
-$filae = mysqli_fetch_array($rese);
-$nombre = $filae['razon_social'];
-$cifg = $filae['cif'];
-$telg = $filae['telefono'];
-$cpg = $filae['cp'];
-$direcciong = $filae['direccion'];
-$provinciag = $filae['provincia'];
-$poblaciong = $filae['poblacion'];
-$iban = $row_empresa['iban'];
+$filae = $rese ? mysqli_fetch_array($rese) : [];
+$nombre = $filae['nombre_fiscal'] ?? '';
+$cifg = $filae['cif'] ?? '';
+$telg = $filae['telefono'] ?? '';
+$cpg = $filae['cp'] ?? '';
+$direcciong = $filae['direccion'] ?? '';
+$provinciag = $filae['provincia'] ?? '';
+$poblaciong = $filae['poblacion'] ?? '';
+$iban = $filae['iban'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -350,21 +308,6 @@ for ($page_num = 0; $page_num < $num_pages; $page_num++):
                                 <td><?php echo $filacli['cif']; ?></td>
                                 <td><?php echo $filacli['telefono'] . (empty($filacli['movil']) ? '' : ' / ' . $filacli['movil']); ?></td>
                                 <td><?php echo ($page_num + 1) . '/' . $num_pages; ?></td>
-                            </tr>
-                        </table>
-
-                        <table class="transport-table">
-                            <tr>
-                                <th>RUTA</th>
-                                <th>REPARTIDOR</th>
-                                <th>Nº BULTOS</th>
-                                <th>PESO (Kg)</th>
-                            </tr>
-                            <tr>
-                                <td><?php echo $resultRuta; ?></td>
-                                <td><?php echo $resultRepartidor; ?></td>
-                                <td><?php echo $n_bultos; ?></td>
-                                <td><?php echo $peso_bultos; ?></td>
                             </tr>
                         </table>
 
