@@ -30,7 +30,6 @@ $nomBanco = isset($_REQUEST['nom_banco']) ? $_REQUEST['nom_banco'] : '';
 $exentoIva = isset($_REQUEST['exento_iva']) ? $_REQUEST['exento_iva'] : '';
 $bloquearVentas = isset($_REQUEST['bloquear_ventas']) ? $_REQUEST['bloquear_ventas'] : '';
 $recargo = isset($_REQUEST['recargo']) ? $_REQUEST['recargo'] : '';
-$ivaIncluido = (isset($_REQUEST['iva_inc_factura']) && $_REQUEST['iva_inc_factura'] === 's') ? 's' : '';
 $piso = isset($_REQUEST['piso']) ? $_REQUEST['piso'] : '';
 $activo = isset($_REQUEST['activo']) ? $_REQUEST['activo'] : '';
 $iva = isset($_REQUEST['iva']) ? $_REQUEST['iva'] : '';
@@ -48,9 +47,7 @@ if (empty($contactos)) {
 $sqlBuscarCif = "SELECT * FROM clientes WHERE cif != '' AND cif = '$cif'";
 $resultadoBuscarCif = $conexion->query($sqlBuscarCif);
 
-if ($recargo === 'si' && $ivaIncluido === 's') {
-    echo json_encode(['success' => false, 'mensaje' => "Un cliente no puede tener Recargo y Precios IVA incluido a la vez"]);
-} elseif ($resultadoBuscarCif->num_rows > 0) {
+if ($resultadoBuscarCif->num_rows > 0) {
     echo json_encode(['success' => false, 'mensaje' => "Ya hay un cliente registrado con este cif"]);
 } else {
     $sql = "INSERT INTO clientes (
@@ -67,7 +64,6 @@ if ($recargo === 'si' && $ivaIncluido === 's') {
                       fax,
                       email,
                       exento_iva,
-                      iva_inc_factura,
                       bloquear_ventas,
                       forma_pago,
                       cc,
@@ -99,7 +95,6 @@ if ($recargo === 'si' && $ivaIncluido === 's') {
                       '$fax',
                       '$email',
                       '$exentoIva',
-                      '$ivaIncluido',
                       '$bloquearVentas',
                       '$formaPago',
                       '$banco',

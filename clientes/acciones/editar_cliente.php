@@ -31,7 +31,6 @@ $nomBanco = $_REQUEST['nom_banco'];
 $exentoIva = $_REQUEST['exento_iva'];
 $bloquearVentas = $_REQUEST['bloquear_ventas'];
 $recargo = $_REQUEST['recargo'];
-$ivaIncluido = (isset($_REQUEST['iva_inc_factura']) && $_REQUEST['iva_inc_factura'] === 's') ? 's' : '';
 $piso = $_REQUEST['piso'];
 $activo = $_REQUEST['activo'];
 $iva = $_REQUEST['iva'];
@@ -56,9 +55,7 @@ $descuentosArticulos = json_decode($_REQUEST['dto_articulos']);
 $sqlBuscarCif = "SELECT * FROM clientes WHERE cif != '' AND cif = '$cif' and codigo_cliente != '$idCliente'";
 $resultadoBuscarCif = $conexion->query($sqlBuscarCif);
 
-if ($recargo === 'si' && $ivaIncluido === 's') {
-    echo json_encode(['success' => false, 'mensaje' => "Un cliente no puede tener Recargo y Precios IVA incluido a la vez"]);
-} elseif ($resultadoBuscarCif->num_rows > 0) {
+if ($resultadoBuscarCif->num_rows > 0) {
     echo json_encode(['success' => false, 'mensaje' => "Ya hay un cliente registrado con este cif"]);
 } else {
     $sql = "UPDATE clientes SET
@@ -75,7 +72,6 @@ if ($recargo === 'si' && $ivaIncluido === 's') {
                       fax = '$fax',
                       email = '$email',
                       exento_iva = '$exentoIva',
-                      iva_inc_factura = '$ivaIncluido',
                       bloquear_ventas = '$bloquearVentas',
                       forma_pago = '$formaPago',
                       cc = '$banco',
