@@ -1,7 +1,7 @@
 <?php
 include '../../includes/conex.php';
 // Ruta del archivo CSV
-$csvFile = '../../csv/obras_amalio.csv';
+$csvFile = '../../csv/obras_XXXX.csv';
 
 // Abrir el archivo CSV
 if (($handle = fopen($csvFile, "r")) !== false) {

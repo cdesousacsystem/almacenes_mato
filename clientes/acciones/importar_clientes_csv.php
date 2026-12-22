@@ -2,7 +2,7 @@
 include '../../includes/conex.php';
 
 // Ruta del archivo CSV
-$csvFile = '../../csv/clientes_amalio.csv';
+$csvFile = '../../csv/clientes_XXXX.csv';
 
 // -----------------------------------------------
 // VALIDACIÓN DE NIF / CIF / NIE
