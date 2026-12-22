@@ -13,13 +13,13 @@
     </div>
     <div class="col-md-6 mb-3">
         <label for="fabricante_e" class="form-label">Fabricante:</label>
-        <input type="text" class="form-control" id="fabricante_e" name="fabricante"
-               value="<?php echo $row['fabricante']; ?>">
+        <!-- Se rellena con el proveedor del artículo (pestaña Proveedores); no se envía al guardar -->
+        <input type="text" class="form-control" id="fabricante_e" readonly
+               placeholder="Asigne un proveedor en la pestaña Proveedores">
     </div>
     <div class="col-md-6 mb-3">
         <label for="ref_fabricante_e" class="form-label">Referencia fabricante:</label>
-        <input type="text" class="form-control" id="ref_fabricante_e" name="ref_fabricante"
-               value="<?php echo $row['ref_fabricante']; ?>">
+        <input type="text" class="form-control" id="ref_fabricante_e" readonly>
     </div>
     <div class="col-md-3 mb-3">
         <label for="select-gama_e" class="form-label">Gama:</label>

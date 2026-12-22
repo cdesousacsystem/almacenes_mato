@@ -39,7 +39,8 @@ if (is_dir($directorioDocumentos)) {
     $files = scandir($directorioDocumentos);
 }
 
-$sqlProveedores = "SELECT * FROM articulos_proveedores WHERE id_articulo='" . $row['id_articulo'] . "'";
+// Por orden de asignación: si ninguno es "por defecto", el fabricante del artículo es el primero
+$sqlProveedores = "SELECT * FROM articulos_proveedores WHERE id_articulo='" . $row['id_articulo'] . "' ORDER BY id";
 $resultadoProveedores = mysqli_query($conexion, $sqlProveedores);
 
 //si viene vacio el resultado de la consulta de proveedores
@@ -51,13 +52,16 @@ if (mysqli_num_rows($resultadoProveedores) != 0) {
         $sqlProveedor = "SELECT * FROM proveedores WHERE id='" . $proveedor['codigo_proveedor'] . "'";
         $resultadoProveedor = mysqli_query($conexion, $sqlProveedor);
         $rowProveedor = mysqli_fetch_array($resultadoProveedor);
-        $nombreProveedor = $rowProveedor['nombre_fiscal'];
+        // También los proveedores borrados: el artículo sigue mostrando quién se lo servía
+        $nombreProveedor = $rowProveedor ? ($rowProveedor['nombre_fiscal'] !== '' ? $rowProveedor['nombre_fiscal'] : $rowProveedor['subtitular']) : '';
+        $numeroProveedor = $rowProveedor ? (int)$rowProveedor['numero_proveedor'] : 0;
 
         $itemProveedor = [
             // Debe ser el id del proveedor, no el id de la fila de articulos_proveedores:
             // editar_articulo.php lo guarda como codigo_proveedor.
             "id" => $proveedor['codigo_proveedor'],
             "nombre" => $nombreProveedor,
+            "numero" => $numeroProveedor > 0 ? (string)$numeroProveedor : '',
             "coste" => $proveedor['coste'],
             "defecto" => $proveedor['defecto'],
         ];

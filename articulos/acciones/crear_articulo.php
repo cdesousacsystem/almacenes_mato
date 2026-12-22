@@ -35,8 +35,10 @@ mysqli_set_charset($conexion, "utf8");
 
 $codBarra = $_REQUEST["codigo_barra"];
 $descripcion = $_REQUEST["descripcion"];
-$fabricante = $_REQUEST["fabricante"];
-$refFabricante = $_REQUEST["ref_fabricante"];
+// Fabricante y referencia ya no se escriben: la ficha muestra el nombre y el número del proveedor.
+// Las columnas son NOT NULL sin valor por defecto, así que se guardan vacías.
+$fabricante = '';
+$refFabricante = '';
 $gama = $_REQUEST["gama"];
 $familia = $_REQUEST["familia"];
 $subFamilia = $_REQUEST["sub_familia"];

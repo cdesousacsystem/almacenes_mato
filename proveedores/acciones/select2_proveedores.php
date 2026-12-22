@@ -30,7 +30,13 @@ if ($resultado->num_rows > 0) {
     // Obtener datos de cada fila
     while($row = $resultado->fetch_assoc()) {
         $texto = $row["numero_proveedor"] . " - " . $row["nombre_fiscal"];
-        $proveedores[] = array("id" => $row["id"], "text" => $texto);
+        // nombre y numero sueltos: la ficha del artículo los usa como Fabricante y Referencia fabricante
+        $proveedores[] = array(
+            "id" => $row["id"],
+            "text" => $texto,
+            "nombre" => $row["nombre_fiscal"],
+            "numero" => (int)$row["numero_proveedor"] > 0 ? (string)$row["numero_proveedor"] : ''
+        );
     }
 }
 

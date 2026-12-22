@@ -12,11 +12,13 @@
     </div>
     <div class="col-md-6 mb-3">
         <label for="fabricante" class="form-label">Fabricante:</label>
-        <input type="text" class="form-control" id="fabricante" name="fabricante">
+        <!-- Se rellena con el proveedor del artículo (pestaña Proveedores); no se envía al guardar -->
+        <input type="text" class="form-control" id="fabricante" readonly
+               placeholder="Asigne un proveedor en la pestaña Proveedores">
     </div>
     <div class="col-md-6 mb-3">
         <label for="ref_fabricante" class="form-label">Referencia fabricante:</label>
-        <input type="text" class="form-control" id="ref_fabricante" name="ref_fabricante">
+        <input type="text" class="form-control" id="ref_fabricante" readonly>
     </div>
     <div class="col-md-3 mb-3">
         <label for="select-gama" class="form-label">Gama:</label>

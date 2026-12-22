@@ -23,8 +23,6 @@ $idArticulo = $_POST["id_articulo"];
 
 $codBarra = $_REQUEST["codigo_barra"];
 $descripcion = $_REQUEST["descripcion"];
-$fabricante = $_REQUEST["fabricante"];
-$refFabricante = $_REQUEST["ref_fabricante"];
 $gama = $_REQUEST["gama"];
 $familia = $_REQUEST["familia"];
 $subFamilia = $_REQUEST["sub_familia"];
@@ -79,8 +77,6 @@ $sqlUpdate = "UPDATE articulos SET
                           cod_barra = '$codBarra',
                           obs = '$obs',
                           activo = 'si',
-                          fabricante = '$fabricante',
-                          ref_fabricante = '$refFabricante',
                           sub_familia = '$subFamilia',
                           tipo_medida = '$tipoMedida',
                           uni_caja = '$uniCaja',

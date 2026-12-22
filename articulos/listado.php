@@ -440,9 +440,14 @@
             return;
         }
 
+        // El buscador devuelve también el nombre y el número del proveedor por separado
+        var datosSelect = $('#select-proveedor' + editar).select2('data')[0] || {};
+
         var proveedor = {
             id: proveedorId,
             nombre: proveedorNombre,
+            nombre_proveedor: datosSelect.nombre !== undefined ? datosSelect.nombre : proveedorNombre,
+            numero: datosSelect.numero !== undefined ? datosSelect.numero : '',
             coste: coste,
             defecto: porDefecto
         };
@@ -500,6 +505,19 @@
         }
 
         $('input[name="proveedores"]').val(JSON.stringify(proveedoresData));
+        actualizarFabricante(nuevo);
+    }
+
+    // Fabricante y Referencia fabricante (Datos generales) = nombre y número del proveedor del artículo:
+    // el marcado "por defecto" y, si no hay, el primero que se asignó.
+    function actualizarFabricante(nuevo) {
+        var editar = nuevo ? '' : '_e';
+        var lista = nuevo ? proveedoresList : proveedoresListEditar;
+        var proveedor = lista.find(function (p) { return p.defecto === 's'; }) || lista[0];
+
+        // Los que vienen de la base de datos traen el nombre en "nombre"; los añadidos ahora, en "nombre_proveedor"
+        $('#fabricante' + editar).val(proveedor ? (proveedor.nombre_proveedor !== undefined ? proveedor.nombre_proveedor : proveedor.nombre) : '');
+        $('#ref_fabricante' + editar).val(proveedor ? (proveedor.numero || '') : '');
     }
 
     window.removeProveedor = function (index, nuevo) {
