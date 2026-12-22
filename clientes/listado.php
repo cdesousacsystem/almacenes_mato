@@ -1590,39 +1590,18 @@
     //nueva factura
     function nuevaFactura(codigoCliente) {
         Swal.fire({
-            title: 'Estas a punto de crear una nueva factura',
-            html: `
-            <label for="tipoFactura" style="display:block; margin-bottom:8px;">Selecciona el tipo de factura:</label>
-            <select id="tipoFactura" class="swal2-select">
-                <option value="factura">Factura A</option>
-                <option value="factura_b">Factura B</option>
-                <option value="factura_c">Factura C</option>
-                <option value="factura_s">Factura S</option>
-                <option value="factura_proforma">Factura Proforma</option>
-            </select>
-        `,
+            text: 'Se creará en borrador para este cliente.',
             icon: 'info',
             showCancelButton: true,
             confirmButtonText: 'Crear',
-            cancelButtonText: 'Cancelar',
-            preConfirm: () => {
-                const tipoFactura = document.getElementById('tipoFactura').value;
-                if (!tipoFactura) {
-                    Swal.showValidationMessage('Debes seleccionar un tipo de factura');
-                    return false;
-                }
-                return tipoFactura; // esto se devuelve al then
-            }
+            cancelButtonText: 'Cancelar'
         }).then((result) => {
             if (result.isConfirmed) {
-                const tipoFactura = result.value;
-
                 $.ajax({
                     url: 'facturas/acciones/crear_factura_desde_clientes.php',
                     method: 'POST',
                     data: {
-                        "codigo_cliente": codigoCliente,
-                        "tipo_factura": tipoFactura
+                        "codigo_cliente": codigoCliente
                     },
                     success: function (resp) {
                         var data = JSON.parse(resp);
@@ -1638,7 +1617,7 @@
                                 // Guardar el id_factura en sessionStorage
                                 sessionStorage.setItem('id_factura', data.id_factura);
                                 // Redirigir a la página
-                                window.open('inicio.php?page=' + data.tipo + '/listado', '', 'toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=1200,height=800');
+                                window.open('inicio.php?page=facturas/listado', '', 'toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=1200,height=800');
                                 sessionStorage.removeItem('id_factura');
                                 Swal.close();
                             }, 1500);

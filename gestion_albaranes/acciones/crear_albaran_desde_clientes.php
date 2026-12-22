@@ -1,55 +1,32 @@
 <?php
-//control errores
-
+// Crea un albarán vacío para el cliente (botón "Nuevo Albarán" de la ficha del cliente)
 session_start();
-include("../../includes/conex.php");
-$cliente = $_REQUEST['codigo_cliente'];
-$sqlc = "select * from clientes where codigo_cliente='$cliente'";
-$resc = mysqli_query($conex, $sqlc);
-$filac = mysqli_fetch_array($resc);
-$nom = $filac['nombre_fiscal'];
-$forma_pago = $filac['forma_pago'];
-$tarifa = $filac['tarifa'];
-$cif = $filac['cif'];
-$telefono = $filac['telefono'];
-$valorar  = $filac['activo'];
-if ($nom == "") {
-    $nom = $filac['nombre_comercial'];
+require_once "../../includes/conex.php";
+require_once "../../clientes/acciones/datos_nuevo_documento.php";
+
+$d = datosNuevoDocumentoCliente($conex, $_REQUEST['codigo_cliente'] ?? '', 'un albarán');
+if (!$d['ok']) {
+    echo json_encode(['success' => false, 'message' => $d['message']]);
+    exit;
 }
-if($filac['bloquear_ventas']!= 's'){
-    $vendedor = $_SESSION['login_id'];
 
-    $sqln = mysqli_query($conex, "select numero_albaran from albaranes  where id_general='" . $_SESSION['id_general'] . "' order by numero_albaran desc limit 1");
-    $filan = mysqli_fetch_array($sqln);
-    if ($filan['numero_albaran'] == 0) {
-        $filan['numero_albaran'] = 1;
-    }
-    //obtener el valor del iva
-    $sqliva = "select valor from tipos_iva where id_iva='" . $filac['iva'] . "'";
-    $resiva = mysqli_query($conex, $sqliva);
-    $filaiva = mysqli_fetch_array($resiva);
-    $iva = $filaiva['valor'];
-    $numero_albaran = $filan['numero_albaran'];
-    $numero_albaran++;
-    $sqlnd = "insert into albaranes (estado, codigo_cliente,nombre_cliente, cif_cliente, tel_cliente,tipo_dato_fact,id_general,iva,numero_albaran,fecha_pedido,fecha,forma_pago,tarifa_activa,id_vendedor,valorar)values('abierto', '$cliente','$nom', '$cif', '$telefono','c','1','" . $iva . "','" . $numero_albaran . "','" . date('Y-m-d') . "','" . date('Y-m-d') . "','$forma_pago','$tarifa','$vendedor','$valorar')";
-    $resnd = mysqli_query($conex, $sqlnd);
+$numero = siguienteNumeroDocumento($conex, 'albaranes', 'numero_albaran');
+date_default_timezone_set('Europe/Madrid');
+$hora = date('H:i:s');
 
-    $response = array();
-    if ($resnd) {
-        $response['success'] = true;
-    } else {
-        $response['success'] = false;
-        $response['message'] = 'Error al insertar en la base de datos';
-    }
-    //devulelve la id del aviso creado
-    $response['id_albaran'] = mysqli_insert_id($conex);
+// iva_incluido no se indica: queda en NO (valor por defecto de la columna)
+$sql = "INSERT INTO albaranes (
+            numero_albaran, fecha, hora, codigo_cliente, id_almacen, id_sub_almacen, tarifa_activa,
+            forma_pago, id_vendedor, iva, ejercicio_contable, estado, notas, total, contado,
+            vmat, vmano, vdto, viva, vbase
+        ) VALUES (
+            '$numero', '{$d['fecha']}', '$hora', '{$d['codigo_cliente']}', '{$d['id_almacen']}', '{$d['id_sub_almacen']}', '{$d['tarifa']}',
+            '{$d['forma_pago']}', '{$d['id_vendedor']}', '{$d['iva']}', '{$d['ejercicio']}', 'abierto', '', '0', '{$d['contado']}',
+            '0', '0', '0', '0', '0'
+        )";
 
-    echo json_encode($response);
-}else {
-    $response = array(
-        'success' => false,
-        'message' => 'El cliente está bloqueado, no se puede crear un albaran.'
-    );
-    echo json_encode($response);
+if (mysqli_query($conex, $sql)) {
+    echo json_encode(['success' => true, 'id_albaran' => mysqli_insert_id($conex)]);
+} else {
+    echo json_encode(['success' => false, 'message' => 'Error al crear el albarán']);
 }
-?>
